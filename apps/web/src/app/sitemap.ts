@@ -1,8 +1,8 @@
 import type { MetadataRoute } from "next";
-import { LANDING_PUBLISHED, SITE_URL } from "@/lib/site";
+import { SEARCH_INDEXING, SITE_URL } from "@/lib/site";
 
-// Only the front page is public (docs/plan.md, section 20).
+// Only the front page is public, and only in production (docs/plan.md, section 20).
 export default function sitemap(): MetadataRoute.Sitemap {
-  if (!LANDING_PUBLISHED) return [];
+  if (!SEARCH_INDEXING) return [];
   return [{ url: `${SITE_URL}/`, changeFrequency: "monthly", priority: 1 }];
 }

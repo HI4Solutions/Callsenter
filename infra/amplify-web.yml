@@ -19,7 +19,9 @@ Parameters:
     Type: String
     AllowedValues: ["0", "1"]
     Default: "0"
-    Description: '"1" publishes the landing page at /.'
+    Description: >-
+      "1" publishes the landing page at /. Search engines may index it only in production, at
+      https://veriqall.no; in staging it is shown but kept out of search results.
 
 Conditions:
   IsProduction: !Equals [!Ref Environment, production]
@@ -67,8 +69,9 @@ Resources:
         # The site's own address, for links in metadata (Open Graph, sitemap).
         - Name: NEXT_PUBLIC_SITE_URL
           Value: !If [IsProduction, https://veriqall.no, https://staging.veriqall.no]
-        # "1" publishes the landing page at / and lets search engines index it (docs/plan.md,
-        # section 20). Until then / sends visitors to login.
+        # "1" publishes the landing page at / (docs/plan.md, section 20). Until then / sends
+        # visitors to login. Search engines may index it only at the production address
+        # (SEARCH_INDEXING in apps/web/src/lib/site.ts), never in staging.
         - Name: NEXT_PUBLIC_LANDING_PUBLISHED
           Value: !Ref LandingPublished
       # Monorepo (npm workspaces): install from the repo root, build from apps/web.

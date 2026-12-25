@@ -1,6 +1,7 @@
 import path from "node:path";
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
+import { SEARCH_INDEXING } from "./src/lib/site";
 
 // The pages' texts in every language (src/i18n/request.ts, docs/plan.md, section 19).
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
@@ -8,10 +9,6 @@ const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 // Monorepo: let Next (bundler and output file tracing) see the whole repo, so hoisted
 // workspace dependencies resolve and are included in the server bundle (needed on Amplify).
 const repoRoot = path.join(import.meta.dirname, "../..");
-
-// Once the landing page is published (src/lib/site.ts), the front page may be indexed; every
-// other page is still behind login.
-const landingPublished = process.env.NEXT_PUBLIC_LANDING_PUBLISHED === "1";
 
 const config: NextConfig = {
   reactStrictMode: true,
@@ -24,7 +21,9 @@ const config: NextConfig = {
       {
         // The app is behind login and nothing in it is for search engines. A header rather than
         // robots.txt: crawlers must be allowed to fetch a page to see that it is not to be indexed.
-        source: landingPublished ? "/:path+" : "/:path*",
+        // Only the published front page at the production address may be indexed
+        // (SEARCH_INDEXING in src/lib/site.ts); in staging it is shown, but not indexed.
+        source: SEARCH_INDEXING ? "/:path+" : "/:path*",
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
       },
       {
