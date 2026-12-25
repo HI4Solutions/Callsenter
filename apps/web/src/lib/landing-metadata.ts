@@ -1,12 +1,12 @@
 import { LOCALES } from "@veriqall/shared";
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
-import { LANDING_PUBLISHED, SITE_URL } from "./site";
+import { SEARCH_INDEXING, SITE_URL } from "./site";
 
 // Metadata for the landing page in the language of the request: title and description, Open
 // Graph and Twitter cards with the shared image, canonical address, and indexing only once the
-// page is published. The language is chosen by cookie, not by address, so there is one address
-// and no alternate per language.
+// page is published at the production address. The language is chosen by cookie, not by
+// address, so there is one address and no alternate per language.
 export async function landingMetadata(): Promise<Metadata> {
   const locale = await getLocale();
   const t = await getTranslations("landing.meta");
@@ -18,7 +18,7 @@ export async function landingMetadata(): Promise<Metadata> {
     description,
     metadataBase: new URL(SITE_URL),
     alternates: { canonical: "/" },
-    robots: LANDING_PUBLISHED ? { index: true, follow: true } : { index: false, follow: false },
+    robots: SEARCH_INDEXING ? { index: true, follow: true } : { index: false, follow: false },
     openGraph: {
       type: "website",
       url: "/",
