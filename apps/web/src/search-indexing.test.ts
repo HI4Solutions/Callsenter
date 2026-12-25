@@ -3,9 +3,11 @@ import { PRODUCTION_SITE_URL, searchIndexing } from "@/lib/site";
 
 // The environment is read when the app is built (infra/amplify-web.yml), so every case loads
 // robots.txt, the sitemap and the headers anew with its own environment.
-async function site(env: { NEXT_PUBLIC_SITE_URL: string; NEXT_PUBLIC_LANDING_PUBLISHED: string }) {
+async function site(env: { NEXT_PUBLIC_SITE_URL?: string; NEXT_PUBLIC_LANDING_PUBLISHED: string }) {
   vi.resetModules();
-  for (const [key, value] of Object.entries(env)) vi.stubEnv(key, value);
+  // An address left out is removed, so the case does not depend on the shell it runs in.
+  vi.stubEnv("NEXT_PUBLIC_SITE_URL", env.NEXT_PUBLIC_SITE_URL);
+  vi.stubEnv("NEXT_PUBLIC_LANDING_PUBLISHED", env.NEXT_PUBLIC_LANDING_PUBLISHED);
   const [{ default: robots }, { default: sitemap }, { default: config }] = await Promise.all([
     import("@/app/robots"),
     import("@/app/sitemap"),
@@ -23,8 +25,20 @@ afterEach(() => {
 describe("search engines", () => {
   it("may index only the published landing page at the production address", () => {
     expect(searchIndexing(true, PRODUCTION_SITE_URL)).toBe(true);
+    expect(searchIndexing(true, "https://veriqall.no/")).toBe(true);
     expect(searchIndexing(true, "https://staging.veriqall.no")).toBe(false);
     expect(searchIndexing(false, PRODUCTION_SITE_URL)).toBe(false);
+    // No address in the build: the links fall back to production, but indexing never does.
+    expect(searchIndexing(true, undefined)).toBe(false);
+    expect(searchIndexing(true, "")).toBe(false);
+  });
+
+  it("stay out when the build was not given the site address", async () => {
+    const build = await site({ NEXT_PUBLIC_LANDING_PUBLISHED: "1" });
+    expect(build.robots.rules).toEqual({ userAgent: "*", disallow: "/" });
+    expect(build.robots.sitemap).toBeUndefined();
+    expect(build.sitemap).toEqual([]);
+    expect(build.noindex).toBe("/:path*");
   });
 
   it("stay out of staging when the landing page is published there", async () => {
