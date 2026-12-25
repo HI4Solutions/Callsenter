@@ -62,11 +62,15 @@ Alarmene sender til SNS-emnet `veriqall-<miljø>-alerts`, som sender e-post til 
 | `veriqall-<miljø>-db-cpu` | databasen har brukt over 80 % CPU i 15 minutter |
 | `veriqall-<miljø>-db-storage` | databasen har under 2 GB ledig lagring |
 | `veriqall-<miljø>-db-connections` | over 60 tilkoblinger (`DbConnectionsAlarmThreshold`, db.t4g.micro tåler rundt 80) |
-| NAT-instansen (staging) | NAT-instansen kjører ikke, så Lambdaene kommer ikke ut på nettet |
+| NAT-instansen (staging) | ingen NAT-instans har vært i drift på ti minutter (den kjører ikke, eller ble ikke ferdig med oppsettet), så Lambdaene kommer ikke ut på nettet |
 
 **Morgenkjøringen** (kl. 04:00 UTC via EventBridge) går uansett om e-post er satt opp: fakturaer og faste avtaler, uteblitte betalinger, USD/NOK-kursen, og ryddingen som sletter samtaler etter lagringstiden også i callsentre som ikke lenger tar opp. Uten e-post sendes bare ingen fakturaer på e-post.
 
 **Databaseloggen** (`/aws/rds/instance/veriqall-<miljø>/postgresql`, med pgAudit og tilkoblinger) lages av RDS selv. En liten funksjon i data-stacken (`veriqall-<miljø>-db-log-settings`) gir den lagringstid (`LogRetentionDays`, 365 dager) og miljøets KMS-nøkkel ved hver endring.
+
+**NAT-instansen** (staging) er én `t4g.nano` i en Auto Scaling-gruppe. En ny instans kommer hver 30. dag, når en deploy får et nytt Amazon Linux-bilde, og når den gamle dør. Den lager en swapfil (`dnf` trenger mer minne enn maskinen har), setter opp NAT, tar over ruten fra de private subnettene og sier så fra til gruppen (livssykluskroken `nat-ready`). Først da er den i drift, og først da går deployen videre til migrasjonene. En instans som feiler eller ikke har svart på ti minutter, byttes ut. Sikkerhetsoppdateringene kjøres til slutt, så de aldri hindrer NAT-en. Fra 14. november til 25. desember 2026 tok ingen ny instans over ruten (den siste gikk tom for minne i `dnf`). Da kom ikke Lambdaene ut på nettet, og innloggingen feilet, uten at NAT-alarmen slo til.
+
+Når Lambdaene ikke kommer ut på nettet (innloggingen og andre kall tar 15 sekunder og gir 503): rutetabellen `PrivateRouteTable` skal ha `0.0.0.0/0` til NAT-instansen med status `active`, ikke `blackhole`. Aktiviteten i Auto Scaling-gruppen viser bytter og avbrutte oppstarter, og systemloggen til instansen (EC2 → instansen → Monitor and troubleshoot → Get system log) viser oppstartsskriptet. Avslutt instansen, så starter gruppen en ny. Det tar et par minutter.
 
 **Artefaktbøtta** beholder Lambda-pakkene stackene bruker (under 2 MB hver), så en deploy som feiler lenge etter forrige deploy, kan rulles tilbake. Bare overskrevne versjoner slettes, etter 30 dager. Bootstrap-stacken i staging er oppdatert med dette 3. oktober 2026.
 

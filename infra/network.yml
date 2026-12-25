@@ -200,8 +200,11 @@ Resources:
       NatGatewayId: !Ref NatGateway
 
   # --- NAT instance (staging) ---------------------------------------------------------------
-  # One t4g.nano in an Auto Scaling group of one: if it dies, a new one starts within minutes
-  # and points the private route table at itself. No SSH; admin access only via SSM.
+  # One t4g.nano in an Auto Scaling group of one. A new instance (every 30 days, on a new image,
+  # or when one dies) gets a swap file for dnf, sets up NAT and points the private route table at
+  # itself; only then does the lifecycle hook let it into service. One that fails is replaced, and
+  # NatInstanceDownAlarm fires when none has been in service for ten minutes. No SSH; admin access
+  # only via SSM.
 
   NatInstanceSecurityGroup:
     Type: AWS::EC2::SecurityGroup
@@ -251,6 +254,18 @@ Resources:
                 Condition:
                   StringEquals:
                     aws:ResourceTag/veriqall-role: !Sub ${Environment}-nat
+        # Tells the Auto Scaling group that the instance is ready (lifecycle hook nat-ready).
+        # The group's name comes from CloudFormation, so the pattern avoids a circular reference.
+        - PolicyName: report-ready
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action: autoscaling:DescribeAutoScalingInstances
+                Resource: "*"
+              - Effect: Allow
+                Action: autoscaling:CompleteLifecycleAction
+                Resource: !Sub arn:${AWS::Partition}:autoscaling:${AWS::Region}:${AWS::AccountId}:autoScalingGroup:*:autoScalingGroupName/${AWS::StackName}-NatInstanceGroup-*
 
   NatInstanceProfile:
     Type: AWS::IAM::InstanceProfile
@@ -294,8 +309,40 @@ Resources:
           Fn::Base64: !Sub |
             #!/bin/bash
             set -euo pipefail
-            dnf -y upgrade --security || true
-            dnf -y install iptables-services
+            token=$(curl -sf -X PUT http://169.254.169.254/latest/api/token -H 'X-aws-ec2-metadata-token-ttl-seconds: 300')
+            instance=$(curl -sf -H "X-aws-ec2-metadata-token: $token" http://169.254.169.254/latest/meta-data/instance-id)
+            # The group holds a new instance back (lifecycle hook nat-ready) until it has taken
+            # over the route: CONTINUE puts it in service, ABANDON replaces it.
+            lifecycle() {
+              local group state
+              group=$(aws autoscaling describe-auto-scaling-instances --region ${AWS::Region} --instance-ids "$instance" \
+                --query 'AutoScalingInstances[0].AutoScalingGroupName' --output text)
+              state=$(aws autoscaling describe-auto-scaling-instances --region ${AWS::Region} --instance-ids "$instance" \
+                --query 'AutoScalingInstances[0].LifecycleState' --output text)
+              # Without the hook (the deploy that adds it) the instance is already in service.
+              [ "$state" = "Pending:Wait" ] || return 0
+              aws autoscaling complete-lifecycle-action --region ${AWS::Region} --auto-scaling-group-name "$group" \
+                --lifecycle-hook-name nat-ready --instance-id "$instance" --lifecycle-action-result "$1"
+            }
+            on_exit() {
+              local status=$?
+              if [ "$status" -ne 0 ]; then lifecycle ABANDON || true; fi
+            }
+            trap on_exit EXIT
+            # dnf needs more memory than a t4g.nano has. Without swap it was killed, the NAT never
+            # came up, and the Lambdas had no way out from 14 November to 25 December 2026.
+            if [ ! -f /swapfile ]; then
+              dd if=/dev/zero of=/swapfile bs=1M count=1024 status=none
+              chmod 600 /swapfile
+              mkswap /swapfile
+              swapon /swapfile
+              echo '/swapfile none swap defaults 0 0' >> /etc/fstab
+            fi
+            for attempt in 1 2 3; do
+              if dnf -y install iptables-services; then break; fi
+              if [ "$attempt" -eq 3 ]; then exit 1; fi
+              sleep 20
+            done
             echo 'net.ipv4.ip_forward = 1' > /etc/sysctl.d/90-veriqall-nat.conf
             sysctl --system
             iface=$(ip route show default | awk '{print $5; exit}')
@@ -305,13 +352,14 @@ Resources:
             iptables -P FORWARD ACCEPT
             service iptables save
             systemctl enable --now iptables
-            token=$(curl -sf -X PUT http://169.254.169.254/latest/api/token -H 'X-aws-ec2-metadata-token-ttl-seconds: 300')
-            instance=$(curl -sf -H "X-aws-ec2-metadata-token: $token" http://169.254.169.254/latest/meta-data/instance-id)
             aws ec2 modify-instance-attribute --region ${AWS::Region} --instance-id "$instance" --no-source-dest-check
             aws ec2 replace-route --region ${AWS::Region} --route-table-id ${PrivateRouteTable} \
               --destination-cidr-block 0.0.0.0/0 --instance-id "$instance" \
             || aws ec2 create-route --region ${AWS::Region} --route-table-id ${PrivateRouteTable} \
               --destination-cidr-block 0.0.0.0/0 --instance-id "$instance"
+            lifecycle CONTINUE
+            # Security updates last: they must never keep the NAT from coming up.
+            dnf -y upgrade --security || true
 
   NatInstanceGroup:
     Type: AWS::AutoScaling::AutoScalingGroup
@@ -330,6 +378,13 @@ Resources:
         Version: !GetAtt NatInstanceLaunchTemplate.LatestVersionNumber
       # Replace the instance every 30 days, so it always runs a recent, patched image.
       MaxInstanceLifetime: 2592000
+      # A new instance stays out of service until its user data has taken over the route and
+      # says CONTINUE. One that fails, or stays silent for ten minutes, is replaced.
+      LifecycleHookSpecificationList:
+        - LifecycleHookName: nat-ready
+          LifecycleTransition: autoscaling:EC2_INSTANCE_LAUNCHING
+          HeartbeatTimeout: 600
+          DefaultResult: ABANDON
       # Needed by the alarm below.
       MetricsCollection:
         - Granularity: 1Minute
@@ -366,13 +421,17 @@ Resources:
     Type: AWS::CloudWatch::Alarm
     Condition: UseNatInstance
     Properties:
-      AlarmDescription: !Sub veriqall-${Environment} NAT instance is not running; Lambdas cannot reach the internet.
+      AlarmDescription: !Sub >-
+        veriqall-${Environment}: no NAT instance has been in service for ten minutes (none is
+        running, or none finished its setup); Lambdas cannot reach the internet.
       Namespace: AWS/AutoScaling
       MetricName: GroupInServiceInstances
       Dimensions:
         - Name: AutoScalingGroupName
           Value: !Ref NatInstanceGroup
-      Statistic: Minimum
+      # In service at any time in the period counts, so the few minutes a planned replacement
+      # takes do not set it off.
+      Statistic: Maximum
       Period: 300
       EvaluationPeriods: 2
       Threshold: 1
