@@ -105,6 +105,7 @@ const paths = {
       <path d="m9 12 2 2 4-4" />
     </>
   ),
+  back: <path d="m15 18-6-6 6-6" />,
   more: (
     <>
       <circle cx="5" cy="12" r="1" />
