@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import {
+  AGREEMENT_VERSIONS,
+  coversCurrentAgreements,
   isModuleKey,
   type Locale,
   LOCALE_CODES,
@@ -87,6 +89,7 @@ export default function CallCentrePage() {
       <Details org={org} onSaved={load} />
       <Languages org={org} onSaved={load} />
       <Modules org={org} onSaved={load} />
+      <Agreements org={org} />
       <Members org={org} />
       <Invite org={org} onInvited={load} />
       <Invitations org={org} onChanged={load} />
@@ -468,6 +471,58 @@ function Modules({
       <div className="mt-3">
         <ErrorMessage message={error} />
       </div>
+    </Card>
+  );
+}
+
+// Who accepted the terms and the data processing agreement for the call centre, newest first.
+function Agreements({ org }: { org: OrganizationDetail }) {
+  const t = useTranslations("admin.organization.agreements");
+  const tm = useTranslations("org.agreements.methods");
+  const acceptances = org.agreements ?? [];
+  return (
+    <Card title={t("title")}>
+      <p className="text-muted">
+        {t("versions", {
+          terms: formatDate(AGREEMENT_VERSIONS.terms),
+          dpa: formatDate(AGREEMENT_VERSIONS.dpa),
+        })}
+      </p>
+      {acceptances.length === 0 ? (
+        <p className="mt-3">{t("none")}</p>
+      ) : (
+        <ul className="mt-3 divide-y divide-line">
+          {acceptances.map((a) => (
+            <li key={a.id} className="py-3 first:pt-0 last:pb-0">
+              <p className="font-semibold">
+                {t("itemVersions", {
+                  terms: formatDate(a.termsVersion),
+                  dpa: formatDate(a.dpaVersion),
+                })}
+                {coversCurrentAgreements(a) && (
+                  <span className="text-sm font-normal text-muted">
+                    {" "}
+                    · {t("current")}
+                  </span>
+                )}
+              </p>
+              <p className="text-sm text-muted">
+                <Link
+                  href={`/admin/brukere/${a.acceptedBy}`}
+                  className="font-semibold text-brand"
+                >
+                  {a.signerName}
+                </Link>{" "}
+                ·{" "}
+                {t("itemBy", {
+                  date: formatDateTime(a.acceptedAt),
+                  method: tm(a.method),
+                })}
+              </p>
+            </li>
+          ))}
+        </ul>
+      )}
     </Card>
   );
 }

@@ -27,6 +27,22 @@ export interface OrganizationSummary {
   activeMembers: number;
   invitedMembers: number;
   lastLoginAt: string | null;
+  // The terms and the data processing agreement the call centre accepted last.
+  lastAcceptance?: { termsVersion: string; dpaVersion: string; acceptedAt: string } | null;
+}
+
+// Who accepted the terms and the data processing agreement for a call centre (newest first).
+export interface AgreementAcceptance {
+  id: string;
+  termsVersion: string;
+  dpaVersion: string;
+  acceptedBy: string;
+  signerName: string;
+  organizationName: string;
+  orgNumber: string | null;
+  method: "bankid" | "passkey";
+  locale: string;
+  acceptedAt: string;
 }
 
 export interface OrganizationDetail {
@@ -71,6 +87,7 @@ export interface OrganizationDetail {
     usedAt: string | null;
     revokedAt: string | null;
   }[];
+  agreements?: AgreementAcceptance[];
 }
 
 // The page language's BCP 47 tag (nb-NO, en-GB …), for Intl formatters in components.

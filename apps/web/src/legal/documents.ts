@@ -1,4 +1,4 @@
-import type { Locale } from "@veriqall/shared";
+import { AGREEMENT_VERSIONS, type Locale } from "@veriqall/shared";
 import { LEGAL_PATHS } from "@/lib/site";
 
 // The legal documents on the site (docs/gdpr/README.md). Norwegian is the source and prevails; the
@@ -6,11 +6,13 @@ import { LEGAL_PATHS } from "@/lib/site";
 // Markdown (src/legal/markdown.ts) with {{tokens}} for the company's details (src/lib/company.ts).
 //
 // "updated" is the version: change it whenever the content changes, in every language at once.
+// For the terms and the data processing agreement it is the version call centres accept
+// (AGREEMENT_VERSIONS in packages/shared): a new one asks every call centre to accept again.
 // "draft" shows a notice that the text is not yet reviewed by a lawyer.
 export const LEGAL_DOCUMENTS = {
   privacy: { path: LEGAL_PATHS.privacy, updated: "2026-12-26", draft: true },
-  terms: { path: LEGAL_PATHS.terms, updated: "2026-12-26", draft: true },
-  dpa: { path: LEGAL_PATHS.dpa, updated: "2026-12-26", draft: true },
+  terms: { path: LEGAL_PATHS.terms, updated: AGREEMENT_VERSIONS.terms, draft: true },
+  dpa: { path: LEGAL_PATHS.dpa, updated: AGREEMENT_VERSIONS.dpa, draft: true },
 } as const satisfies Record<keyof typeof LEGAL_PATHS, { path: string; updated: string; draft: boolean }>;
 
 export type LegalDocumentKey = keyof typeof LEGAL_DOCUMENTS;

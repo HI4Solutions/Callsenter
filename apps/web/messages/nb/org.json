@@ -13,8 +13,11 @@
       "teams": "Team",
       "roles": "Roller",
       "messages": "Meldinger",
-      "invoices": "Fakturaer"
-    }
+      "invoices": "Fakturaer",
+      "agreements": "Avtaler"
+    },
+    "agreementsNotice": "Callsenteret har ikke godtatt gjeldende vilkår og databehandleravtale for VeriQall.",
+    "agreementsLink": "Les og godta"
   },
   "overview": {
     "title": "Oversikt",
@@ -195,5 +198,74 @@
   "messages": {
     "title": "Meldinger",
     "intro": "Samtaler med VeriQall. Alle med tilgang til administrasjonen ser dem."
+  },
+  "agreements": {
+    "title": "Avtaler og personvern",
+    "intro": "VeriQall leveres av Hi4 Solutions AS. Vilkårene og databehandleravtalen er avtalen mellom callsenteret og Hi4. Databehandleravtalen sier hvordan Hi4 behandler personopplysninger på vegne av callsenteret.",
+    "documentsTitle": "Avtalene",
+    "terms": "Vilkår for VeriQall",
+    "dpa": "Databehandleravtale",
+    "version": "Versjon {date}",
+    "accepted": "Godtatt av {name} {date}, innlogget med {method}.",
+    "outdated": "Callsenteret godtok en eldre versjon {date}. Les de nye og godta dem.",
+    "missing": "Callsenteret har ikke godtatt avtalene ennå.",
+    "methods": {
+      "bankid": "BankID",
+      "passkey": "passkey"
+    },
+    "acceptTitle": "Godta avtalene",
+    "readConfirm": "Jeg har lest <terms>vilkårene</terms> og <dpa>databehandleravtalen</dpa>, og godtar dem på vegne av {organization}.",
+    "authorisedConfirm": "Jeg har fullmakt til å inngå avtaler på vegne av {organization}.",
+    "acceptButton": "Godta avtalene",
+    "accepting": "Lagrer …",
+    "record": "Aksepten lagres med navnet ditt, tidspunktet, versjonene og at du var logget inn med {method}.",
+    "adminsOnly": "Avtalene godtas av callsenterets egne administratorer, innlogget med BankID eller passkey.",
+    "historyTitle": "Historikk",
+    "historyVersions": "Vilkår {terms} · databehandleravtale {dpa}",
+    "historyBy": "Godtatt av {name} {date} med {method}",
+    "retentionTitle": "Lagringstid for opptak",
+    "retentionIntro": "Opptak, transkripsjon, AI-kontroll og notater slettes automatisk når lagringstiden er ute. Velg den korteste tiden som dekker angrefrister, klager og det dere må kunne dokumentere.",
+    "retentionLabel": "Lagringstid",
+    "retentionMonths": "{count} måneder",
+    "retentionNote": "Endringen gjelder samtaler som tas opp etterpå. Samtaler som allerede er tatt opp, slettes etter lagringstiden som gjaldt da de ble tatt opp.",
+    "retentionSave": "Lagre lagringstid",
+    "retentionSaving": "Lagrer …",
+    "retentionSaved": "Lagret. Samtaler som tas opp fra nå, slettes etter {count} måneder.",
+    "guideTitle": "Dette må callsenteret gjøre selv",
+    "guideIntro": "Callsenteret er behandlingsansvarlig for opptakene og opplysningene om kundene og de ansatte, og Hi4 er databehandler. Dette må dere ha på plass selv:",
+    "guide": {
+      "customers": {
+        "title": "Fortell kundene om opptaket",
+        "body": "Si tidlig i samtalen hvem dere er, hvorfor dere ringer, og at samtalen tas opp og analyseres. Ha en personvernerklæring som forteller kundene hva dere gjør med opptakene, hvor lenge de lagres og hvilke rettigheter de har, og si hvor den finnes."
+      },
+      "employees": {
+        "title": "Drøft og informer de ansatte",
+        "body": "Opptak og AI-vurdering av samtaler er kontrolltiltak etter arbeidsmiljøloven kapittel 9. Drøft innføringen med de tillitsvalgte, og gi de ansatte skriftlig informasjon om formålet, hvordan opptakene brukes og hvor lenge de lagres, før dere tar VeriQall i bruk."
+      },
+      "assessment": {
+        "title": "Vurder personvernkonsekvensene",
+        "body": "Før behandlingen inn i protokollen deres (GDPR artikkel 30), og gjør en personvernkonsekvensvurdering (artikkel 35). Hi4 har vurdert plattformens del og gir dere vurderingen som grunnlag (databehandleravtalen punkt 9). Be om den under <messages>Meldinger</messages>."
+      },
+      "access": {
+        "title": "Gi tilgang etter behov",
+        "body": "Gi hver bruker en rolle med bare de rettighetene arbeidet krever: selgere ser egne samtaler, ledere teamets og compliance hele callsenterets. Gå gjennom <users>brukerne</users> jevnlig, og deaktiver dem som slutter."
+      },
+      "requests": {
+        "title": "Svar på henvendelser fra kunder og ansatte",
+        "body": "De registrerte kan be om innsyn, retting og sletting, og har krav på svar innen en måned. Finn samtalen med referansen eller søket under Samtaler. Skal en samtale slettes før lagringstiden er ute, ber dere Hi4 om det, så gjøres det innen ti arbeidsdager (databehandleravtalen punkt 8)."
+      },
+      "ai": {
+        "title": "Bruk AI-vurderingene som støtte",
+        "body": "Flaggene og vurderingene fra AI kan ta feil. La en person se på samtalen før dere gjør noe som får betydning for en ansatt eller en kunde, og ikke bruk dem alene til avgjørelser om de ansatte (GDPR artikkel 22)."
+      },
+      "breach": {
+        "title": "Meld brudd på personopplysningssikkerheten",
+        "body": "Hi4 varsler dere senest 48 timer etter at vi ble kjent med et brudd. Dere vurderer om det skal meldes til Datatilsynet innen 72 timer, og om de registrerte skal varsles (GDPR artikkel 33 og 34). Hi4 hjelper med meldingene."
+      },
+      "telesales": {
+        "title": "Skriftlig aksept ved telefonsalg",
+        "body": "Ved telefonsalg til forbrukere er avtalen først bindende når kunden har godtatt tilbudet skriftlig (angrerettloven § 10). Med Salgsverifisering i VeriQall godtar kunden med BankID eller Vipps, men om det oppfyller kravet i deres salg, må dere vurdere selv."
+      }
+    }
   }
 }

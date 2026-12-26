@@ -22,6 +22,7 @@ export const PERMISSIONS = {
   "roles.manage": "Roller og rettigheter",
   "audit.read": "Revisjons- og tilgangslogg",
   "billing.read": "Fakturaer",
+  "agreements.manage": "Avtaler med Hi4 Solutions og lagringstid",
 } as const;
 
 export type Permission = keyof typeof PERMISSIONS;
@@ -32,7 +33,7 @@ export const PERMISSION_GROUPS: readonly { key: "calls" | "sales" | "quality" | 
   { key: "calls", name: "Samtaler", permissions: ["calls.read.own", "calls.read.team", "calls.read.all", "calls.audio.play", "calls.upload", "report_templates.manage"] },
   { key: "sales", name: "Salg og kunder", permissions: ["customers.read", "customers.manage", "sales.manage", "products.manage"] },
   { key: "quality", name: "Kvalitet og coaching", permissions: ["flags.review", "complaints.manage", "coaching.give", "dashboard.team", "dashboard.all"] },
-  { key: "administration", name: "Administrasjon", permissions: ["users.manage", "roles.manage", "audit.read", "billing.read"] },
+  { key: "administration", name: "Administrasjon", permissions: ["users.manage", "roles.manage", "audit.read", "billing.read", "agreements.manage"] },
 ];
 
 export const PERMISSION_KEYS = Object.keys(PERMISSIONS) as Permission[];
@@ -98,6 +99,7 @@ export const STRONG_AUTH_PERMISSIONS: readonly Permission[] = [
   "roles.manage",
   "calls.read.all",
   "billing.read",
+  "agreements.manage",
 ];
 
 // Session lifetime (decided 2 October 2026).

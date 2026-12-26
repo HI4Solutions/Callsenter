@@ -165,7 +165,10 @@
     "trialHint": "Für einen regulären Kunden leer lassen.",
     "modules": "Module",
     "creating": "Wird angelegt …",
-    "create": "Callcenter anlegen"
+    "create": "Callcenter anlegen",
+    "agreementsAccepted": "Verträgen zugestimmt am {date}",
+    "agreementsOutdated": "älteren Verträgen zugestimmt am {date}",
+    "agreementsMissing": "Verträgen nicht zugestimmt"
   },
   "organization": {
     "created": "Angelegt am {date}",
@@ -204,7 +207,15 @@
     "copyLink": "Link kopieren",
     "invitations": "Einladungen",
     "invitationMade": "Erstellt am {date}",
-    "revoke": "Zurückziehen"
+    "revoke": "Zurückziehen",
+    "agreements": {
+      "title": "Verträge",
+      "versions": "Aktuelle Versionen: AGB {terms}, Auftragsverarbeitungsvertrag {dpa}.",
+      "none": "Das Callcenter hat den AGB und dem Auftragsverarbeitungsvertrag noch nicht zugestimmt. Sein Administrator stimmt ihnen unter Verwaltung → Verträge zu.",
+      "itemVersions": "AGB {terms} · Auftragsverarbeitungsvertrag {dpa}",
+      "itemBy": "{date} mit {method}",
+      "current": "aktuell"
+    }
   },
   "users": {
     "title": "Benutzer",

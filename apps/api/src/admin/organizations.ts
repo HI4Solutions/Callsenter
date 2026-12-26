@@ -35,9 +35,17 @@ export async function listOrganizations(db: pg.Pool, session: Session) {
               o.created_at as "createdAt",
               coalesce(v.active_members, 0) as "activeMembers",
               coalesce(v.invited_members, 0) as "invitedMembers",
-              v.last_login_at as "lastLoginAt"
+              v.last_login_at as "lastLoginAt",
+              case when a.accepted_at is not null then
+                json_build_object('termsVersion', a.terms_version, 'dpaVersion', a.dpa_version, 'acceptedAt', a.accepted_at)
+              end as "lastAcceptance"
        from organizations o
        left join app.organization_overview() v on v.organization_id = o.id
+       -- The terms and the data processing agreement the call centre accepted last.
+       left join lateral (
+         select terms_version, dpa_version, accepted_at from agreement_acceptances
+         where organization_id = o.id order by accepted_at desc limit 1
+       ) a on true
        order by lower(o.name)`,
     );
     return rows;
@@ -183,6 +191,14 @@ export async function getOrganization(db: pg.Pool, session: Session, orgId: stri
       `select key, name from roles where organization_id = $1 and archived_at is null order by name`,
       [orgId],
     );
+    // Who accepted the terms and the data processing agreement for the call centre, newest first.
+    const agreements = await c.query(
+      `select id, terms_version as "termsVersion", dpa_version as "dpaVersion", accepted_by as "acceptedBy",
+              signer_name as "signerName", organization_name as "organizationName", org_number as "orgNumber",
+              method, locale, accepted_at as "acceptedAt"
+       from agreement_acceptances where organization_id = $1 order by accepted_at desc`,
+      [orgId],
+    );
     const invitations = await c.query(
       `select i.id, u.full_name as name, i.created_at as "createdAt", i.expires_at as "expiresAt",
               i.used_at as "usedAt", i.revoked_at as "revokedAt"
@@ -198,6 +214,7 @@ export async function getOrganization(db: pg.Pool, session: Session, orgId: stri
       members: members.rows,
       roles: roles.rows,
       invitations: invitations.rows,
+      agreements: agreements.rows,
     };
   });
 }

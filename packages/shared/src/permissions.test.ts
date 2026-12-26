@@ -30,7 +30,7 @@ describe("permission catalog", () => {
 describe("strong authentication", () => {
   it("covers every administrative permission", () => {
     expect([...STRONG_AUTH_PERMISSIONS].sort()).toEqual(
-      ["audit.read", "billing.read", "calls.read.all", "roles.manage", "users.manage"],
+      ["agreements.manage", "audit.read", "billing.read", "calls.read.all", "roles.manage", "users.manage"],
     );
   });
 });

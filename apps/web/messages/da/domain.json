@@ -185,7 +185,8 @@
     "users_manage": "Brugere og teams",
     "roles_manage": "Roller og rettigheder",
     "audit_read": "Revisions- og adgangslog",
-    "billing_read": "Fakturaer"
+    "billing_read": "Fakturaer",
+    "agreements_manage": "Aftaler med Hi4 Solutions og opbevaringstid"
   },
   "permissionGroups": {
     "calls": "Samtaler",

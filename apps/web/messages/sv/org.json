@@ -13,8 +13,11 @@
       "teams": "Team",
       "roles": "Roller",
       "messages": "Meddelanden",
-      "invoices": "Fakturor"
-    }
+      "invoices": "Fakturor",
+      "agreements": "Avtal"
+    },
+    "agreementsNotice": "Callcentret har inte godkänt de gällande villkoren och personuppgiftsbiträdesavtalet för VeriQall.",
+    "agreementsLink": "Läs och godkänn"
   },
   "overview": {
     "title": "Översikt",
@@ -195,5 +198,74 @@
   "messages": {
     "title": "Meddelanden",
     "intro": "Konversationer med VeriQall. Alla med tillgång till administrationen ser dem."
+  },
+  "agreements": {
+    "title": "Avtal och integritet",
+    "intro": "VeriQall tillhandahålls av Hi4 Solutions AS. Villkoren och personuppgiftsbiträdesavtalet utgör avtalet mellan callcentret och Hi4. Personuppgiftsbiträdesavtalet anger hur Hi4 behandlar personuppgifter för callcentrets räkning.",
+    "documentsTitle": "Avtalen",
+    "terms": "Villkor för VeriQall",
+    "dpa": "Personuppgiftsbiträdesavtal",
+    "version": "Version {date}",
+    "accepted": "Godkänt av {name} {date}, inloggad med {method}.",
+    "outdated": "Callcentret godkände en äldre version {date}. Läs de nya och godkänn dem.",
+    "missing": "Callcentret har inte godkänt avtalen ännu.",
+    "methods": {
+      "bankid": "BankID",
+      "passkey": "passkey"
+    },
+    "acceptTitle": "Godkänn avtalen",
+    "readConfirm": "Jag har läst <terms>villkoren</terms> och <dpa>personuppgiftsbiträdesavtalet</dpa> och godkänner dem för {organization}s räkning.",
+    "authorisedConfirm": "Jag har behörighet att ingå avtal för {organization}s räkning.",
+    "acceptButton": "Godkänn avtalen",
+    "accepting": "Sparar …",
+    "record": "Godkännandet sparas med ditt namn, tidpunkten, versionerna och att du var inloggad med {method}.",
+    "adminsOnly": "Avtalen godkänns av callcentrets egna administratörer, inloggade med BankID eller passkey.",
+    "historyTitle": "Historik",
+    "historyVersions": "Villkor {terms} · personuppgiftsbiträdesavtal {dpa}",
+    "historyBy": "Godkänt av {name} {date} med {method}",
+    "retentionTitle": "Lagringstid för inspelningar",
+    "retentionIntro": "Inspelningar, transkribering, AI-kontroll och anteckningar raderas automatiskt när lagringstiden har gått ut. Välj den kortaste tid som täcker ångerfrister, klagomål och det ni behöver kunna dokumentera.",
+    "retentionLabel": "Lagringstid",
+    "retentionMonths": "{count} månader",
+    "retentionNote": "Ändringen gäller samtal som spelas in efteråt. Samtal som redan har spelats in raderas efter den lagringstid som gällde när de spelades in.",
+    "retentionSave": "Spara lagringstid",
+    "retentionSaving": "Sparar …",
+    "retentionSaved": "Sparat. Samtal som spelas in från och med nu raderas efter {count} månader.",
+    "guideTitle": "Det här måste callcentret göra själv",
+    "guideIntro": "Callcentret är personuppgiftsansvarigt för inspelningarna och uppgifterna om kunderna och de anställda, och Hi4 är personuppgiftsbiträde. Det här måste ni ha på plats själva:",
+    "guide": {
+      "customers": {
+        "title": "Berätta för kunderna om inspelningen",
+        "body": "Säg tidigt i samtalet vilka ni är, varför ni ringer och att samtalet spelas in och analyseras. Ha en integritetspolicy som berättar för kunderna vad ni gör med inspelningarna, hur länge de sparas och vilka rättigheter de har, och säg var den finns."
+      },
+      "employees": {
+        "title": "Diskutera med och informera de anställda",
+        "body": "Inspelning och AI-bedömning av samtal är kontrollåtgärder enligt kapitel 9 i den norska arbetsmiljölagen. Diskutera införandet med de förtroendevalda och ge de anställda skriftlig information om syftet, hur inspelningarna används och hur länge de sparas, innan ni börjar använda VeriQall."
+      },
+      "assessment": {
+        "title": "Bedöm konsekvenserna för integriteten",
+        "body": "För in behandlingen i ert register över behandlingar (GDPR artikel 30) och gör en konsekvensbedömning avseende dataskydd (artikel 35). Hi4 har bedömt plattformens del och ger er bedömningen som underlag (personuppgiftsbiträdesavtalet punkt 9). Be om den under <messages>Meddelanden</messages>."
+      },
+      "access": {
+        "title": "Ge åtkomst efter behov",
+        "body": "Ge varje användare en roll med bara de behörigheter arbetet kräver: säljare ser egna samtal, ledare teamets och compliance hela callcentrets. Gå igenom <users>användarna</users> regelbundet och inaktivera dem som slutar."
+      },
+      "requests": {
+        "title": "Svara på förfrågningar från kunder och anställda",
+        "body": "De registrerade kan begära tillgång, rättelse och radering och har rätt till svar inom en månad. Hitta samtalet med referensen eller sökningen under Samtal. Ska ett samtal raderas innan lagringstiden har gått ut ber ni Hi4 om det, så görs det inom tio arbetsdagar (personuppgiftsbiträdesavtalet punkt 8)."
+      },
+      "ai": {
+        "title": "Använd AI-bedömningarna som stöd",
+        "body": "Flaggorna och bedömningarna från AI kan vara fel. Låt en person titta på samtalet innan ni gör något som får betydelse för en anställd eller en kund, och använd dem inte ensamma för beslut om de anställda (GDPR artikel 22)."
+      },
+      "breach": {
+        "title": "Anmäl personuppgiftsincidenter",
+        "body": "Hi4 underrättar er senast 48 timmar efter att vi fått kännedom om en incident. Ni bedömer om den ska anmälas till tillsynsmyndigheten inom 72 timmar och om de registrerade ska informeras (GDPR artikel 33 och 34). Hi4 hjälper till med anmälningarna."
+      },
+      "telesales": {
+        "title": "Skriftligt godkännande vid telefonförsäljning",
+        "body": "Vid telefonförsäljning till konsumenter i Norge är avtalet bindande först när kunden har godkänt erbjudandet skriftligt (10 § i den norska ångerrättslagen). Med Säljverifiering i VeriQall godkänner kunden med BankID eller Vipps, men om det uppfyller kraven i er försäljning måste ni bedöma själva."
+      }
+    }
   }
 }

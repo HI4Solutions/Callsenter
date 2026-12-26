@@ -56,7 +56,7 @@ Samtalen kan inneholde særlige kategorier av opplysninger (artikkel 9), for eks
 
 ### 3.4 Lagringstid
 
-- Opptak, transkripsjoner, KI-kontroller og notater slettes automatisk etter 3, 6, 9 eller 12 måneder, slik det er satt for callsenteret. Lydbøtta sletter i tillegg alt etter 400 dager, som en ekstra sperre.
+- Opptak, transkripsjoner, KI-kontroller og notater slettes automatisk etter 3, 6, 9 eller 12 måneder, slik callsenteret har valgt under Administrasjon → Avtaler. En endring gjelder samtaler som tas opp etterpå. Lydbøtta sletter i tillegg alt etter 400 dager, som en ekstra sperre.
 - Kunder, salg, aksepter og klager beholdes så lenge callsenteret trenger dem som dokumentasjon. Det bestemmer callsenteret.
 - Revisjons- og tilgangsloggen beholdes som dokumentasjon, men revisjonsloggen inneholder ikke det som ble sagt i samtalene: ikke notatene, tilleggsinformasjonen, KI-vurderingene eller lederens merknad på KI-kontrollen (migrasjonene `0028` og `0041`). Det følger samtalen og slettes med den.
 - IP-adresse og nettleser i innloggingsloggen slettes etter 12 måneder, og økter 12 måneder etter at de utløp (`0041`).

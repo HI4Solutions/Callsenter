@@ -77,7 +77,7 @@ Nehmen Sie ein Angebot über einen Link an, identifizieren Sie sich mit BankID o
 
 ### 2.4 Kundenbeziehung und Abrechnung {#fakturering}
 
-Über das Callcenter als Kunden speichern wir Firmenname, Organisationsnummer, Kundennummer, Kontaktperson, Rechnungsadresse und Rechnungs-E-Mail-Adresse, Verträge, Pakete und Module, Verbrauch, Rechnungen, Zahlungen und Gutschriften. Rechnungen werden per E-Mail versandt, und jeder Versand wird protokolliert.
+Über das Callcenter als Kunden speichern wir Firmenname, Organisationsnummer, Kundennummer, Kontaktperson, Rechnungsadresse und Rechnungs-E-Mail-Adresse, Verträge, Pakete und Module, Verbrauch, Rechnungen, Zahlungen und Gutschriften. Rechnungen werden per E-Mail versandt, und jeder Versand wird protokolliert. Stimmt ein Administrator den AGB und dem Auftragsverarbeitungsvertrag im Namen des Callcenters zu, speichern wir den Namen, den Zeitpunkt, die Versionen, die Sprache und ob die Person mit BankID oder Passkey angemeldet war, als Nachweis des Vertrags.
 
 - Rechtsgrundlage: der Vertrag mit dem Callcenter (Art. 6 Abs. 1 lit. b DSGVO) und das norwegische Buchführungsgesetz (bokføringsloven, lit. c).
 - Speicherdauer: Buchhaltungsunterlagen werden für fünf Jahre nach Ende des Geschäftsjahres aufbewahrt, wie es das Buchführungsgesetz verlangt. Übrige Daten über die Kundenbeziehung werden aufbewahrt, solange sie besteht, und danach so lange, wie es nötig ist, um sie abzuwickeln und etwaige Ansprüche zu bearbeiten.

@@ -127,6 +127,7 @@ Standardrollene seedes per callsenter. Admin kan lage nye roller og velge rettig
 | `roles.manage` | roller og rettigheter |  |  |  | ✓ |
 | `audit.read` | revisjons- og tilgangslogg |  |  | ✓ | ✓ |
 | `billing.read` | fakturaer |  |  |  | ✓ |
+| `agreements.manage` | avtalene med Hi4 Solutions (godta vilkår og databehandleravtale) og lagringstid for opptak |  |  |  | ✓ |
 
 ## 5. Mønstre hentet fra MedSide
 
@@ -194,14 +195,16 @@ Logoen kan genereres på nytt med `tools/brand/`: last ned fonten til `tools/bra
 - **Bedrock:** hvilke Claude-modeller er tilgjengelige direkte i `eu-north-1`, og krever noen EU cross-region inference (behandling i andre EU-regioner)?
 - **Lovkrav:** sjekk hva angrerettloven krever av bekreftelse og skriftlig aksept ved telefonsalg. Modul 8 er bygget som skriftlig aksept med BankID eller Vipps (seksjon 14), men trenger en juridisk vurdering.
 - **Samtykke til opptak og informasjon til kunden** (besluttet 3. oktober): er selgerens og callsenterets ansvar, og de kan gjøre det i sitt eget system. Det kan bli en egen tilleggsmodul i VeriQall som videreutvikles senere.
-- **Databehandleravtaler** med callsentrene: tas senere, før lansering.
-- **Lagringstid** (besluttet 3. oktober): velges av superadmin per callsenter (3, 6, 9 eller 12 måneder, seksjon 13), slik det allerede er bygget. Sletting på forespørsel gjenstår.
+- **Databehandleravtaler** med callsentrene: publisert som utkast 26. desember (se under), og callsenterets admin godtar den sammen med vilkårene under Administrasjon → Avtaler.
+- **Lagringstid** (besluttet 3. oktober): 3, 6, 9 eller 12 måneder per callsenter (seksjon 13). Fra 26. desember velger callsenterets admin den selv under Administrasjon → Avtaler, som databehandleravtalen sier, og superadmin kan fortsatt endre den. Sletting på forespørsel gjenstår.
 - **Fakturamodul:** besluttet 2. oktober at callsentrene betaler med både faktura og Stripe (se seksjon 10). Stripe venter (besluttet 3. oktober).
 - **E-post for invitasjoner:** Amazon SES med `veriqall.no` (DNS-poster hos one.com). Til da kopierer superadmin lenken selv.
 - **Logo:** venter på Nadeems godkjenning.
 - **Repo:** døpe om til `veriqall`, og gjøre det privat før ekte nøkler eller kundedata.
 
 Personvernerklæringen, vilkårene og databehandleravtalen er publisert som sider på nettstedet, på alle fem språk (`/personvern`, `/vilkar` og `/databehandleravtale`, 26. desember). Tekstene ligger i `apps/web/src/legal/content/`, med norsk som kilde, og behandlingsprotokollen og personvernkonsekvensvurderingen (DPIA) for plattformen ligger internt i `docs/gdpr/`. De er merket som utkast og ikke juridisk gjennomgått; `docs/gdpr/README.md` forklarer hvordan de endres, hva som slettes automatisk og når, og lister det som gjenstår. Lagringstidene personvernerklæringen lover for kontakthenvendelser og innloggingsdata, gjennomføres av morgenkjøringen (`0041_retention.sql`), og revisjonsloggen tar ikke vare på det som ble sagt i samtalene eller skrevet i henvendelsene.
+
+Callsenterets admin godtar vilkårene og databehandleravtalen elektronisk under Administrasjon → Avtaler (rettigheten `agreements.manage`, BankID eller passkey, migrasjonen `0042_agreements.sql`). Aksepten lagres med versjon, navn, innloggingsmåte og tidspunkt og kan ikke endres, en ny versjon (`AGREEMENT_VERSIONS` i `packages/shared`) ber om ny aksept, og superadmin ser status per callsenter. Samme side har lagringstiden og en veiledning om det callsenteret må gjøre selv som behandlingsansvarlig (informasjon til kundene, drøfting med de ansatte, protokoll og DPIA, tilgang, innsyn, KI, avvik og skriftlig aksept ved telefonsalg).
 
 ## 9. Beslutninger og kostnader
 
@@ -264,6 +267,8 @@ Påbegynt 2. oktober 2026. Admin i et callsenter administrerer sitt eget callsen
 | Team | Opprette, endre navn, arkivere (medlemmene blir uten team) og gjenopprette | PR E1 (laget) |
 | Roller | Lage roller og endre navn og rettigheter (bare blant dem man har selv), arkivere og gjenopprette. Man kan ikke endre rollen man har selv, eller arkivere en rolle med brukere. Krever `roles.manage` | PR E2 (laget) |
 | Meldinger | Samtaletråder mellom admin og superadmin, med ulest-markering på begge sider, lukke og åpne. Superadmin ser dem under Meldinger → Samtaler og kan starte en samtale med et callsenter | PR E2 (laget) |
+| Fakturaer | Sendte fakturaer med PDF (krever `billing.read`, seksjon 16) | Fase 4B (laget) |
+| Avtaler | Godta vilkårene og databehandleravtalen på vegne av callsenteret (to avkrysninger, lagres med versjon, navn, innloggingsmåte og tidspunkt), historikk, lagringstid for opptak og veiledningen «Dette må callsenteret gjøre selv». Krever `agreements.manage` (BankID eller passkey); til avtalene er godtatt, viser portalen et varsel. Migrasjonen `0042_agreements.sql`, API-et `GET` og `POST /org/agreements` og `PUT /org/retention` | 26. desember (laget) |
 
 Brukere som er med i flere callsentre, bytter aktivt callsenter i toppen (`POST /me/organization`). Superadmin kan gå inn i et hvilket som helst callsenter fra fanen Callsentre («Åpne adminportalen for callsenteret»).
 
@@ -296,7 +301,7 @@ Beslutninger 2. oktober:
 - **Den lagrede transkripsjonen kan ikke endres i nettleseren.** Den lages på serveren, fra bitene eller fra hele opptaket, og stemmer med lyden som spilles av. Taler 1 og 2 skilles per bit i bitvis modus, så de kan bytte plass fra bit til bit.
 - **Hele opptaket lastes også opp i biter hvert 15. sekund** mens det pågår, til S3 via kortlevde presignerte URL-er, så lite går tapt om nettleseren stopper. Et opptak som ikke ble avsluttet, kan fullføres fra samtalesiden, og blir behandlet automatisk etter tre timer uten nye biter.
 - **Hos Soniox slettes lydfilen og transkripsjonen med en gang teksten er hentet.**
-- **Lagringstid** velges av superadmin per callsenter: 3, 6, 9 eller 12 måneder (standard 12). Den gjelder samtaler som opprettes etterpå. En utløpt samtale skjules med en gang (RLS) og slettes med lyd, transkripsjon, AI-kontroll og rapporter av workeren. S3 har i tillegg en livssyklusregel som sletter alt etter 13 måneder og slettede versjoner etter ett døgn.
+- **Lagringstid** velges per callsenter av callsenterets admin (Administrasjon → Avtaler, `agreements.manage`) eller av superadmin: 3, 6, 9 eller 12 måneder (standard 12). Den gjelder samtaler som opprettes etterpå. En utløpt samtale skjules med en gang (RLS) og slettes med lyd, transkripsjon, AI-kontroll og rapporter av workeren. S3 har i tillegg en livssyklusregel som sletter alt etter 13 måneder og slettede versjoner etter ett døgn.
 - **AI-modell** velges av superadmin under System: Claude Sonnet 4.6 (standard), Sonnet 4.5, Opus 4.5 eller Haiku 4.5, alle via Amazon Bedrock med EU-inferensprofiler (`eu.anthropic.*`), så behandlingen skjer bare i EU-regioner. Kallene går fra `eu-north-1` (Converse-API-et).
 - **AI-kontroll** med den valgte modellen. Samtalen sjekkes mot malversjonen den er koblet til (via salget, eller produktets gjeldende versjon): hvert obligatoriske punkt (grønn, gul, rød), forbudte formuleringer (rød), pris og vilkår som ikke stemmer, og andre alvorlige forhold. Hvert funn har sitat og tidspunkt i opptaket. Samtalen får det verste flagget. Gule og røde flagg behandles av den som har `flags.review`, med kommentar.
 - **Rapport** etter hver samtale etter callsenterets standard rapportmal (`report_templates.manage`), eller VeriQalls standardrapport.

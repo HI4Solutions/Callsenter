@@ -77,7 +77,7 @@ Godkänner du ett erbjudande via en länk identifierar du dig med BankID eller V
 
 ### 2.4 Kundrelationen och fakturering {#fakturering}
 
-Om callcentret som kund lagrar vi företagsnamn, organisationsnummer, kundnummer, kontaktperson, fakturaadress och faktura-e-post, avtal, paket och moduler, förbrukning, fakturor, betalningar och kreditnotor. Fakturor skickas via e-post, och varje utskick loggas.
+Om callcentret som kund lagrar vi företagsnamn, organisationsnummer, kundnummer, kontaktperson, fakturaadress och faktura-e-post, avtal, paket och moduler, förbrukning, fakturor, betalningar och kreditnotor. Fakturor skickas via e-post, och varje utskick loggas. När en administratör godkänner villkoren och personuppgiftsbiträdesavtalet för callcentrets räkning sparar vi namnet, tidpunkten, versionerna, språket och om personen var inloggad med BankID eller passkey, som dokumentation av avtalet.
 
 - Rättslig grund: avtalet med callcentret (artikel 6.1 b) och den norska bokföringslagen (bokføringsloven), enligt led c.
 - Lagringstid: räkenskapsmaterial bevaras i fem år efter utgången av räkenskapsåret, så som bokföringslagen kräver. Övriga uppgifter om kundrelationen behålls så länge den varar, och därefter så länge det behövs för att avsluta den och hantera eventuella krav.
