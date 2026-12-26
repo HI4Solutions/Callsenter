@@ -1,10 +1,13 @@
+import { LOCALES } from "@veriqall/shared";
 import Link from "next/link";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
+import { JsonLd } from "@/components/json-ld";
 import { LanguagePicker } from "@/components/language-picker";
 import { LegalBlocks } from "@/components/legal/legal-blocks";
 import { PrintButton } from "@/components/legal/print-button";
 import { LEGAL_DOCUMENT_KEYS, LEGAL_DOCUMENTS, type LegalDocumentKey } from "@/legal/documents";
 import { loadLegalDocument } from "@/legal/render";
+import { legalPageGraph } from "@/lib/structured-data";
 
 // A legal document on the site (docs/gdpr/README.md): the date it was last changed, a notice while
 // it is a draft, a note on translations (Norwegian prevails), the table of contents, the text,
@@ -13,7 +16,7 @@ export async function LegalPage({ document: key }: { document: LegalDocumentKey 
   const locale = await getLocale();
   const t = await getTranslations("legal");
   const format = await getFormatter();
-  const { updated, draft } = LEGAL_DOCUMENTS[key];
+  const { path, updated, draft } = LEGAL_DOCUMENTS[key];
   const doc = await loadLegalDocument(key, locale, {
     orgNumber: t("missing.orgNumber"),
     address: t("missing.address"),
@@ -24,6 +27,7 @@ export async function LegalPage({ document: key }: { document: LegalDocumentKey 
 
   return (
     <article className="mx-auto max-w-3xl leading-relaxed">
+      <JsonLd graph={legalPageGraph({ path, title: doc.title, description: doc.description, updated, language: LOCALES[locale].tag })} />
       <header>
         <h1 className="text-3xl font-extrabold tracking-tight text-balance sm:text-4xl">{doc.title}</h1>
         <p className="mt-3 text-sm text-muted">
