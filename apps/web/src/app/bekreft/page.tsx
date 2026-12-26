@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
@@ -7,6 +8,7 @@ import { ErrorMessage, secondaryButton, LoadState } from "@/components/admin/fie
 import { LanguagePicker } from "@/components/language-picker";
 import { BankIdButton, VippsButton } from "@/components/provider-buttons";
 import { API_URL } from "@/lib/auth";
+import { LEGAL_PATHS } from "@/lib/site";
 import { formatDate, formatDateTime } from "@/lib/format";
 import { usePageTitle } from "@/lib/use-page-title";
 import { formatKroner, formatOrgNumber, type OfferDocument } from "@/lib/work";
@@ -144,6 +146,17 @@ export default function ConfirmPage() {
           </button>
         </div>
       </div>
+      {/* Who is responsible for the customer's data (Article 13): the call centre, with VeriQall as its processor. */}
+      <p className="text-sm text-muted">
+        {t.rich("privacy", {
+          company: d.seller.company,
+          link: (chunks) => (
+            <Link href={`${LEGAL_PATHS.privacy}#kunder`} className="font-semibold text-fg underline underline-offset-2">
+              {chunks}
+            </Link>
+          ),
+        })}
+      </p>
       <p className="text-xs text-muted [overflow-wrap:anywhere]">{tc("documentId", { hash: view.documentHash })}</p>
       <LanguagePicker signedIn={false} />
     </section>

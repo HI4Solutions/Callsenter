@@ -18,7 +18,7 @@
 | Rettsgrunnlag | Artikkel 6 nr. 1 bokstav f (berettiget interesse i å svare på henvendelser). IP-adresse: bokstav f (vern mot misbruk, høyst 10 innsendinger i timen per adresse) |
 | Mottakere | Hi4s administratorer (superadmin). E-post til dem via Amazon SES når e-post er satt opp |
 | Overføring til tredjeland | Nei. Lagret i AWS `eu-north-1` |
-| Lagringstid | [Forslag: slettes når henvendelsen er behandlet, og senest etter 12 måneder. Automatisk sletting er ikke bygget] |
+| Lagringstid | IP-adresse og nettleser slettes etter 30 dager, og tråden 12 måneder etter siste melding (personvernerklæringen punkt 2.1). Innkommende e-post ligger i tillegg 30 dager i e-postbøtta. [Den automatiske slettingen bygges i neste PR] |
 | Sikkerhetstiltak | Se databehandleravtalen vedlegg C. Henvendelsene kan bare leses av superadmin i en BankID- eller passkey-økt, og lesing og behandling logges |
 | System | Tabellen `contact_requests`, `POST /contact`, Superadmin → Meldinger → Henvendelser |
 
@@ -60,7 +60,7 @@
 | Rettsgrunnlag | Artikkel 6 nr. 1 bokstav f (berettiget interesse i sikkerhet) og artikkel 32 |
 | Mottakere | AWS (CloudWatch, CloudTrail). Alarmer på e-post til Hi4s driftsansvarlige |
 | Overføring til tredjeland | Nei |
-| Lagringstid | Databaselogg og CloudTrail 365 dager. Innloggingshendelser [må fastsettes]. API- og applikasjonslogger [må fastsettes] |
+| Lagringstid | Databaselogg, CloudTrail og API- og applikasjonslogger 365 dager. IP-adresse og nettleser i innloggingshendelsene slettes etter 12 måneder [bygges i neste PR]. Data fra påbegynte innlogginger slettes etter en time. Databasens sikkerhetskopier 7 dager |
 | Sikkerhetstiltak | Loggene er kryptert med miljøets KMS-nøkkel. CloudTrail-bøtta er låst i 365 dager og kan ikke endres |
 | System | `login_events`, `blocked_ips` (`0005_security.sql`), CloudWatch Logs, CloudTrail |
 
@@ -79,7 +79,7 @@
 
 ## Del 2: Hi4 Solutions AS som databehandler (artikkel 30 nr. 2)
 
-Hi4 behandler personopplysninger på vegne av hvert callsenter som bruker VeriQall. Callsenteret er behandlingsansvarlig. Behandlingen er regulert i databehandleravtalen (`databehandleravtale.md`), som også beskriver underdatabehandlerne (vedlegg B) og sikkerhetstiltakene (vedlegg C).
+Hi4 behandler personopplysninger på vegne av hvert callsenter som bruker VeriQall. Callsenteret er behandlingsansvarlig. Behandlingen er regulert i databehandleravtalen (`/databehandleravtale`, kilden i `apps/web/src/legal/content/nb/dpa.ts`), som også beskriver underdatabehandlerne (vedlegg B) og sikkerhetstiltakene (vedlegg C).
 
 ### 2.1 Behandlingsansvarlige
 

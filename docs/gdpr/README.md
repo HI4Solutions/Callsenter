@@ -1,34 +1,67 @@
-# GDPR-dokumenter for VeriQall
+# GDPR og juridiske dokumenter for VeriQall
 
-> **Utkast, må gjennomgås av jurist før bruk.** Dokumentene er skrevet 3. oktober 2026 på grunnlag av [`docs/plan.md`](../plan.md), [`docs/auth.md`](../auth.md) og `CLAUDE.md`. Alt som står i hakeparenteser, som `[organisasjonsnummer]`, må fylles ut før bruk.
+> **Utkast, må gjennomgås av jurist før lansering.** Tekstene er skrevet 26. desember 2026 på grunnlag av [`docs/plan.md`](../plan.md), [`docs/auth.md`](../auth.md), `CLAUDE.md` og koden slik den er bygget (innlogging, lagringstider, leverandører og informasjonskapsler er sjekket mot koden). De publiserte sidene viser et utkastmerke så lenge `draft: true` står i `apps/web/src/legal/documents.ts`.
 
 ## Rollene
 
-- **Hi4 Solutions AS** utvikler og drifter VeriQall. Selskapet er **behandlingsansvarlig** for nettstedet veriqall.no, kontaktskjemaet, superadmin-brukerne og kundeforholdet til callsentrene (fakturering), og **databehandler** for alt callsentrene legger inn i plattformen.
-- **Hvert callsenter** er **behandlingsansvarlig** for opplysningene om sine kunder og sine ansatte i VeriQall: samtaleopptak, transkripsjoner, AI-kontroller, kunder, salg, klager og tall på dashboardet. Informasjon til kunden om opptak, og grunnlaget for opptaket, er callsenterets ansvar (besluttet 3. oktober 2026, `docs/plan.md` seksjon 8).
+- **Hi4 Solutions AS** utvikler og drifter VeriQall. Selskapet er **behandlingsansvarlig** for nettstedet veriqall.no, kontaktskjemaet, kundeforholdet til callsentrene (fakturering), Hi4s egne administratorer og sikkerhets- og driftslogger, og **databehandler** for alt callsentrene legger inn i plattformen.
+- **Hvert callsenter** er **behandlingsansvarlig** for opplysningene om sine kunder og sine ansatte i VeriQall: samtaleopptak, transkripsjoner, KI-kontroller, notater, kunder, salg, bekreftelser, klager og tall på dashboardet. Informasjon til kunden om opptak, og grunnlaget for opptaket, er callsenterets ansvar (besluttet 3. oktober 2026, `docs/plan.md` seksjon 8).
 
-## Dokumentene
+## De publiserte dokumentene
 
-| Fil | Hva | For hvem |
+Personvernerklæringen, vilkårene og databehandleravtalen er sider på nettstedet, på alle fem språk. Norsk er kilden og gjelder ved motstrid; sidene sier det på de andre språkene.
+
+| Side | Hva | Kilde |
 |---|---|---|
-| [`personvernerklaering.md`](personvernerklaering.md) | Personvernerklæring for veriqall.no og VeriQall-appen | Publiseres på nettstedet og lenkes fra appen. Leses av besøkende, brukere i callsentrene og kunder som får en bekreftelseslenke |
-| [`databehandleravtale.md`](databehandleravtale.md) | Databehandleravtale etter GDPR artikkel 28 mellom callsenteret og Hi4 Solutions AS, med vedlegg A (behandlingen), B (underdatabehandlere) og C (tekniske og organisatoriske tiltak) | Inngås med hvert callsenter før det tar plattformen i bruk |
-| [`behandlingsprotokoll.md`](behandlingsprotokoll.md) | Hi4 Solutions AS' protokoll over behandlingsaktiviteter (artikkel 30 nr. 1 som behandlingsansvarlig og nr. 2 som databehandler) | Internt dokument. Legges fram for Datatilsynet på forespørsel |
-| [`informasjonskapsler.md`](informasjonskapsler.md) | Oversikt over informasjonskapsler og lokal lagring i nettleseren | Publiseres sammen med personvernerklæringen |
+| [`/personvern`](https://staging.veriqall.no/personvern) | Personvernerklæring for veriqall.no og VeriQall, med informasjonskapsler og lokal lagring (punkt 4) | `apps/web/src/legal/content/<språk>/privacy.ts` |
+| [`/vilkar`](https://staging.veriqall.no/vilkar) | Vilkår for callsentre som bruker VeriQall (Hovedavtalen) | `apps/web/src/legal/content/<språk>/terms.ts` |
+| [`/databehandleravtale`](https://staging.veriqall.no/databehandleravtale) | Databehandleravtale etter GDPR artikkel 28, med vedlegg A (behandlingen), B (underdatabehandlere) og C (tekniske og organisatoriske tiltak). Er en del av vilkårene | `apps/web/src/legal/content/<språk>/dpa.ts` |
+
+Det interne dokumentet ligger her:
+
+| Fil | Hva |
+|---|---|
+| [`behandlingsprotokoll.md`](behandlingsprotokoll.md) | Hi4 Solutions AS' protokoll over behandlingsaktiviteter (artikkel 30 nr. 1 som behandlingsansvarlig og nr. 2 som databehandler). Legges fram for Datatilsynet på forespørsel |
+
+De tidligere utkastene til personvernerklæring, databehandleravtale og oversikt over informasjonskapsler (3. oktober) er erstattet av sidene over og fjernet fra mappen, så det bare finnes én versjon. De ligger i git-historikken.
+
+### Slik endres en tekst
+
+1. Endre den norske teksten i `apps/web/src/legal/content/nb/`, og oversett endringen i de fire andre språkenes filer i samme PR. Tekstene er Markdown i et lite, strengt utvalg (`apps/web/src/legal/markdown.ts`): `##` og `###` med fast id (`{#id}`, samme på alle språk), avsnitt, lister, tabeller, fet og kursiv skrift, og lenker til sider på nettstedet, `#avsnitt`, `https:` og `mailto:`.
+2. Sett ny dato i `updated` i `apps/web/src/legal/documents.ts`. Datoen vises på siden og står i `sitemap.xml`.
+3. Selskapsopplysningene (organisasjonsnummer, adresse og e-post for personvern) står ett sted, i `apps/web/src/lib/company.ts`, og fylles inn der tekstene har `{{orgNumber}}`, `{{address}}` og `{{email}}`. Så lenge de mangler, viser sidene en plassholder som «[organisasjonsnummer]».
+4. Testene (`apps/web/src/legal/legal.test.ts`) krever at alle språk har samme oppbygning, de samme id-ene, lenkene og plassholderne som norsk, at lenkene peker til avsnitt som finnes, og at tittel og beskrivelse passer i søkeresultater.
+5. Vesentlige endringer i vilkårene og databehandleravtalen skal varsles callsentrene 30 dager i forveien (vilkårene punkt 16, databehandleravtalen punkt 17), og nye underdatabehandlere 30 dager i forveien (databehandleravtalen punkt 11).
+
+### Søkemotorer
+
+Sidene er åpne for alle, også utloggede. I produksjon (`https://veriqall.no`, når landingssiden er publisert) kan de indekseres og står i `sitemap.xml`; ellers holdes de ute som resten av nettstedet (`SEARCH_INDEXING` og `LEGAL_PATHS` i `apps/web/src/lib/site.ts`, `next.config.ts`).
+
+### Lenker til dokumentene
+
+- Bunnteksten på forsiden og innloggingssiden.
+- Kontaktskjemaet sier hva opplysningene brukes til og lenker til personvernerklæringen (artikkel 13).
+- Kundens bekreftelsesside sier at callsenteret er ansvarlig og at VeriQall behandler opplysningene på vegne av det, og lenker til punktet om kunder i personvernerklæringen.
 
 ## Det som fortsatt er åpent
 
-1. **Juridisk gjennomgang.** Ingen av dokumentene er gjennomgått av jurist. Rettsgrunnlagene, ansvarsfordelingen og vilkårene i databehandleravtalen (særlig ansvar, revisjon og oppsigelse) må vurderes.
-2. **Avtaler med underdatabehandlerne må samles inn og gjennomgås:**
-   - **AWS** (Amazon Web Services EMEA SARL): AWS GDPR Data Processing Addendum, som er en del av AWS Service Terms. Regionen er `eu-north-1` (Stockholm). Det må bekreftes at ingen tjenester vi bruker, behandler data utenfor EU/EØS. Bedrock bruker EU-inferensprofiler, som kan behandle i andre EU-regioner enn Stockholm.
-   - **Soniox** (transkripsjon): hvilken juridisk enhet som er avtalepart, hvor den er etablert, databehandleravtale, og om EU-endepunktet garanterer behandling bare i EU/EØS. Hvis selskapet er etablert utenfor EU/EØS, trengs et overføringsgrunnlag (GDPR kapittel V) selv om serverne står i EU. Dette er ikke verifisert.
-   - **Idura** (BankID-megler): databehandleravtale, eller avklaring av om Idura er selvstendig behandlingsansvarlig for selve identifiseringen.
-   - **Vipps MobilePay AS** (Vipps Logg inn): Vipps' vilkår og personvernerklæring for Logg inn, og avklaring av rollefordelingen.
-   - **Amazon SES** (e-post): dekkes av AWS-avtalen, men SES er ikke satt opp ennå (`docs/plan.md` seksjon 17). E-postene står i dokumentene fordi funksjonen er bygget.
-3. **Personvernkonsekvensvurdering (DPIA, artikkel 35) anbefales.** VeriQall tar opp samtaler (stemmen til både kunde og selger), transkriberer dem og lar en KI-modell vurdere om selgeren fulgte produktmalen. Resultatet vises som flagg per samtale og som tall per selger på dashboardet, og brukes til coaching. Det er en systematisk vurdering av ansatte med ny teknologi, og det kan treffe Datatilsynets liste over behandlinger som alltid krever DPIA. Vurderingen bør gjøres av Hi4 Solutions AS for plattformen som helhet, og hvert callsenter må vurdere sin egen bruk. Hi4 bistår (databehandleravtalen punkt 9).
-4. **Arbeidsrett.** Opptak av ansattes samtaler og KI-vurdering av arbeidsprestasjoner er kontrolltiltak som krever drøfting med og informasjon til de ansatte (arbeidsmiljøloven kapittel 9). Det er callsenterets ansvar, men bør stå i veiledningen til callsentrene.
-5. **Lagringstid for kontakthenvendelser** er ikke bygget. Forslaget i dokumentene er sletting når henvendelsen er behandlet, og senest etter 12 måneder. Må besluttes og bygges (opprydding i workeren).
-6. **Sletting på forespørsel** fra callsenteret, før lagringstiden utløper, er ikke bygget (`docs/plan.md` seksjon 8).
-7. **Angrerettloven og aksepten:** om lenke med BankID eller Vipps oppfyller kravet til skriftlig aksept, og om Vipps Logg inn kan brukes til aksept, må vurderes før modulen Salgsverifisering tas i bruk (`docs/plan.md` seksjon 14). Det er ikke et GDPR-spørsmål, men dokumentene beskriver bevisene som lagres.
-8. **Kontaktpunkt.** Adresse, e-post for personvernhenvendelser og eventuelt personvernombud må fylles inn. Et personvernombud er trolig ikke pålagt for Hi4 Solutions AS, men det må vurderes (artikkel 37).
-9. **Produksjonsmiljøet** finnes ikke ennå. Dokumentene beskriver løsningen slik den er bygget og kjører i staging. Staging bruker ekte BankID og Vipps, så interne testere får navnet sitt lagret der.
+1. **Juridisk gjennomgang.** Ingen av tekstene er gjennomgått av jurist. Rettsgrunnlagene, ansvarsfordelingen, ansvarsbegrensningen (vilkårene punkt 13 og databehandleravtalen punkt 15), revisjon, oppsigelse og verneting må vurderes. Fjern `draft: true` i `documents.ts` når de er godkjent.
+2. **Selskapsopplysninger:** organisasjonsnummer, forretningsadresse og e-post for personvernhenvendelser må fylles inn i `apps/web/src/lib/company.ts`. Et personvernombud er trolig ikke pålagt for Hi4 Solutions AS, men vurderingen bør dokumenteres (artikkel 37).
+3. **Det tekstene lover som ikke er bygget ennå** (kommer i neste PR):
+   - opprydding i kontakthenvendelser: IP-adresse og nettleser slettes etter 30 dager, og tråden 12 måneder etter siste melding;
+   - opprydding i innloggingsloggen: IP-adresse og nettleser slettes etter 12 måneder;
+   - elektronisk aksept av vilkårene og databehandleravtalen per callsenter, med hvem som godtok og hvilken versjon;
+   - en personvernkonsekvensvurdering (DPIA) for plattformen, som databehandleravtalen punkt 9 lover.
+4. **Eksport og sletting** ved avtaleslutt (databehandleravtalen punkt 13 og vilkårene punkt 15: eksport innen 30 dager, sletting innen 90 dager) og sletting av én samtale på forespørsel før lagringstiden er ute, gjøres i dag av Hi4 for hånd og er ikke bygget som funksjoner.
+5. **Avtaler med underdatabehandlerne må samles inn og gjennomgås:**
+   - **AWS** (Amazon Web Services EMEA SARL): AWS GDPR Data Processing Addendum, som er en del av AWS Service Terms. Regionen er `eu-north-1` (Stockholm). Bedrock bruker EU-inferensprofiler (`eu.anthropic.*`), som kan behandle i andre EU-regioner enn Stockholm; det står i teksten.
+   - **Soniox** (transkripsjon): hvilken juridisk enhet som er avtalepart, hvor den er etablert, databehandleravtale, om EU-endepunktet garanterer behandling bare i EU/EØS, og at data ikke brukes til trening. Hvis selskapet er etablert utenfor EU/EØS, trengs et overføringsgrunnlag (GDPR kapittel V) selv om serverne står i EU. Ikke verifisert.
+   - **Idura** (BankID-megler): juridisk enhet, databehandleravtale, eller avklaring av om Idura er selvstendig behandlingsansvarlig for selve identifiseringen. VeriQall bør få sitt eget Idura-domene før produksjon.
+   - **Vipps MobilePay AS** (Vipps Logg inn): Vipps' vilkår for Logg inn og avklaring av rollefordelingen.
+   - **Amazon SES** (e-post) dekkes av AWS-avtalen.
+6. **KI-forordningen (AI Act).** KI-vurdering av ansattes arbeid (flagg per samtale, tall per selger og coaching) kan falle inn under vedlegg III punkt 4 b (høyrisiko: KI som brukes til å overvåke og vurdere ansattes prestasjoner og atferd). Det må vurderes før lansering hva det krever av Hi4 som leverandør og av callsentrene som brukere, og når reglene gjelder i Norge gjennom EØS-avtalen.
+7. **Arbeidsrett.** Opptak av ansattes samtaler og KI-vurdering av arbeidsprestasjoner er kontrolltiltak som krever drøfting med og informasjon til de ansatte (arbeidsmiljøloven kapittel 9). Det er callsenterets ansvar (vilkårene punkt 4), men bør stå i en veiledning til callsentrene.
+8. **Angrerettloven og aksepten:** om lenke med BankID eller Vipps oppfyller kravet til skriftlig aksept, og om Vipps Logg inn kan brukes til aksept, må vurderes før modulen Salgsverifisering tas i bruk (`docs/plan.md` seksjon 14).
+9. **Rutiner som ikke er skrevet:** håndtering av sikkerhetsbrudd (varsel til callsentrene innen 48 timer, databehandleravtalen punkt 10, og til Datatilsynet innen 72 timer) og jevnlig gjennomgang av hvem som har tilgang.
+10. **Oppbevaring av regnskap:** fem år etter bokføringsloven står i teksten og må bekreftes (reglene for oppbevaring av regnskapsmateriale er endret de siste årene).
+11. **Produksjonsmiljøet** finnes ikke ennå, og godkjenningen i Environment `production` er ikke verifisert. Tekstene beskriver løsningen slik den er bygget og kjører i staging. Staging bruker ekte BankID og Vipps, så interne testere får navnet sitt lagret der.

@@ -15,6 +15,7 @@ import { ScrollProgress } from "@/components/landing/scroll-progress";
 import { SectionNav } from "@/components/landing/section-nav";
 import { Flag, type FlagLevel } from "@/components/flag";
 import { LanguagePicker } from "@/components/language-picker";
+import { LegalLinks } from "@/components/legal/legal-links";
 
 const secondaryButton = "inline-flex min-h-11 items-center justify-center rounded-lg border border-line bg-surface px-5 font-semibold";
 const card = "rounded-xl border border-line bg-surface p-5";
@@ -377,6 +378,7 @@ function Footer() {
     <footer className="flex flex-col gap-4 border-t border-line pt-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
       <div className="flex flex-col gap-1">
         <p>{t("provider")}</p>
+        <LegalLinks />
       </div>
       <div className="flex flex-wrap items-center gap-3">
         <Link href="/logg-inn" className="inline-flex min-h-11 items-center font-semibold text-fg">

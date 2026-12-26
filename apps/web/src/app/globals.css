@@ -137,6 +137,14 @@ html {
     radial-gradient(farthest-side at 100% 50%, var(--scroll-shadow), transparent) right center / 0.875rem 100% no-repeat scroll;
 }
 
+/* On paper nothing can be scrolled, so the whole table is printed. */
+@media print {
+  .scroll-x {
+    overflow: visible;
+    background: none;
+  }
+}
+
 /* ---------------------------------------------------------------------------------------------
    Landing page (components/landing, docs/plan.md, section 20). CSS and native APIs only. Every
    movement is behind prefers-reduced-motion: no-preference, and the page reads the same without

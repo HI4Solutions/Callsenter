@@ -139,7 +139,8 @@
     "sending": "Sender …",
     "sent": "Tak for din henvendelse. Vi kontakter dig, så snart vi kan.",
     "failed": "Beskeden blev ikke sendt. Prøv igen om lidt.",
-    "bubble": "Kontakt os"
+    "bubble": "Kontakt os",
+    "privacy": "Vi bruger kun oplysningerne til at svare dig. Læs mere i vores <link>privatlivspolitik</link>."
   },
   "cta": {
     "afterHow": "Se, hvordan det virker med jeres egne produkter og samtaler.",

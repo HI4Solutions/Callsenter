@@ -1,0 +1,22 @@
+{
+  "links": {
+    "label": "Juridiskt",
+    "privacy": "Integritet",
+    "terms": "Villkor",
+    "dpa": "Personuppgiftsbiträdesavtal"
+  },
+  "updated": "Senast ändrad {date}",
+  "draft": {
+    "title": "Utkast",
+    "body": "Texten har ännu inte granskats av en jurist och kan ändras innan VeriQall lanseras."
+  },
+  "translation": "Detta är en översättning. Om språkversionerna skiljer sig åt gäller den norska.",
+  "contents": "Innehåll",
+  "related": "Läs också",
+  "print": "Skriv ut eller spara som PDF",
+  "missing": {
+    "orgNumber": "[organisationsnummer]",
+    "address": "[adress]",
+    "email": "[e-postadress]"
+  }
+}

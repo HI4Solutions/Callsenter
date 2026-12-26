@@ -12,6 +12,7 @@ import type domain from "../../messages/nb/domain.json";
 import type economy from "../../messages/nb/economy.json";
 import type landing from "../../messages/nb/landing.json";
 import type languages from "../../messages/nb/languages.json";
+import type legal from "../../messages/nb/legal.json";
 import type login from "../../messages/nb/login.json";
 import type org from "../../messages/nb/org.json";
 import type shell from "../../messages/nb/shell.json";
@@ -40,6 +41,7 @@ export interface Messages {
   dashboard: typeof dashboard;
   admin: typeof admin;
   landing: typeof landing;
+  legal: typeof legal;
 }
 
 declare module "next-intl" {

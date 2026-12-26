@@ -22,6 +22,14 @@ function normalizeSiteUrl(url: string | undefined): string | undefined {
   return url?.trim().replace(/\/$/, "");
 }
 
+// The legal documents (src/legal/documents.ts). Open to everyone in every environment, and indexed
+// together with the front page once it is (next.config.ts, sitemap.ts).
+export const LEGAL_PATHS = {
+  privacy: "/personvern",
+  terms: "/vilkar",
+  dpa: "/databehandleravtale",
+} as const;
+
 // The app behind login: never for search engines, published or not.
 export const PRIVATE_PATHS = [
   "/admin",

@@ -1,0 +1,22 @@
+{
+  "links": {
+    "label": "Rechtliches",
+    "privacy": "Datenschutz",
+    "terms": "AGB",
+    "dpa": "Auftragsverarbeitungsvertrag"
+  },
+  "updated": "Zuletzt geändert am {date}",
+  "draft": {
+    "title": "Entwurf",
+    "body": "Der Text ist noch nicht juristisch geprüft und kann sich bis zum Start von VeriQall noch ändern."
+  },
+  "translation": "Dies ist eine Übersetzung. Bei Abweichungen zwischen den Sprachfassungen gilt die norwegische Fassung.",
+  "contents": "Inhalt",
+  "related": "Siehe auch",
+  "print": "Drucken oder als PDF speichern",
+  "missing": {
+    "orgNumber": "[Organisationsnummer]",
+    "address": "[Anschrift]",
+    "email": "[E-Mail-Adresse]"
+  }
+}

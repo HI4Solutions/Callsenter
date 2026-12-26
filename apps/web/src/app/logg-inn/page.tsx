@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { LanguagePicker } from "@/components/language-picker";
+import { LegalLinks } from "@/components/legal/legal-links";
 import { PasskeyLogin } from "@/components/passkey-login";
 import { BankIdButton, VippsButton } from "@/components/provider-buttons";
 import { SignedInRedirect } from "@/components/signed-in-redirect";
@@ -43,6 +44,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Search
         {!invite && <PasskeyLogin next={next} />}
       </div>
       <LanguagePicker signedIn={false} className="mt-8 justify-center" />
+      <LegalLinks className="mt-4 justify-center text-sm text-muted" />
     </section>
   );
 }

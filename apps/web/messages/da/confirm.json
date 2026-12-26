@@ -74,5 +74,6 @@
       "title": "Noget gik galt",
       "text": "Intet er accepteret. Åbn linket igen, og prøv igen om lidt."
     }
-  }
+  },
+  "privacy": "{company} er ansvarlig for oplysningerne om dig, og VeriQall behandler dem på vegne af {company}. <link>Privatliv</link>"
 }
