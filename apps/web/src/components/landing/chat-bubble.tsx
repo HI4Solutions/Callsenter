@@ -38,7 +38,7 @@ export function ChatBubble() {
       title={t("bubble")}
       tabIndex={formVisible ? -1 : 0}
       aria-hidden={formVisible}
-      className={`bubble-pulse fixed right-4 bottom-4 z-40 hidden size-14 items-center justify-center rounded-full bg-brand text-on-brand shadow-lg shadow-black/20 transition-[opacity,transform] duration-200 hover:scale-105 sm:right-6 sm:bottom-6 sm:flex sm:size-16 print:hidden ${
+      className={`bubble-pulse fixed right-[max(1rem,calc(env(safe-area-inset-right)+0.5rem))] bottom-[max(1rem,calc(env(safe-area-inset-bottom)+0.5rem))] z-40 hidden size-14 items-center justify-center rounded-full bg-brand text-on-brand shadow-lg shadow-black/20 transition-[opacity,transform] duration-200 hover:scale-105 sm:right-[max(1.5rem,calc(env(safe-area-inset-right)+0.5rem))] sm:bottom-[max(1.5rem,calc(env(safe-area-inset-bottom)+0.5rem))] sm:flex sm:size-16 print:hidden ${
         formVisible ? "pointer-events-none translate-y-2 opacity-0" : "opacity-100"
       }`}
     >

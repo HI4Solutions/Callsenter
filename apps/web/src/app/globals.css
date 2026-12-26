@@ -69,6 +69,36 @@ body {
   -webkit-text-size-adjust: 100%;
 }
 
+/* viewport-fit=cover (layout.tsx): the page keeps clear of the notch and the Dynamic Island in
+   landscape, and of the side column on iPhone Duo's outer display, while the background still
+   reaches the edges. Fixed elements are outside <body>'s padding and add the insets themselves. */
+body {
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+/* iPhone Duo, outer display, in the installed app: the portal's tabs become a dock in the side
+   column, where iOS has its own (lib/dock.ts sets data-dock; TabNav renders both). The page
+   keeps the width it has in Safari next to it. */
+:root {
+  /* The column's width (DOCK_WIDTH in lib/dock.ts), or the right inset where iOS reports more. */
+  --dock-width: max(84px, env(safe-area-inset-right));
+}
+@media screen {
+  .side-dock {
+    display: none;
+  }
+  html[data-dock] .side-dock {
+    display: flex;
+  }
+  html[data-dock] .tab-strip {
+    display: none;
+  }
+  html[data-dock] body:has(.side-dock) {
+    padding-right: var(--dock-width);
+  }
+}
+
 /* The header stays at the top (layout.tsx): anchors and focused fields scroll clear of it. */
 html {
   scroll-padding-top: 4.5rem;

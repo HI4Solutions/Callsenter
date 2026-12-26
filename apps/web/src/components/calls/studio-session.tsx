@@ -743,8 +743,8 @@ export function StudioSession({
         ) : recording ? (
           <div
             className={
-              // On a phone the buttons stay in reach at the bottom of the screen.
-              "sticky bottom-0 z-10 -mx-4 flex flex-wrap items-center gap-3 border-t border-line bg-surface px-4 py-3 sm:static sm:mx-0 sm:border-0 sm:p-0"
+              // On a phone the buttons stay in reach at the bottom of the screen, above the home indicator.
+              "sticky bottom-0 z-10 -mx-4 flex flex-wrap items-center gap-3 border-t border-line bg-surface px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:static sm:mx-0 sm:border-0 sm:p-0"
             }
           >
             <button
