@@ -13,8 +13,11 @@
       "teams": "Teams",
       "roles": "Rollen",
       "messages": "Nachrichten",
-      "invoices": "Rechnungen"
-    }
+      "invoices": "Rechnungen",
+      "agreements": "Verträge"
+    },
+    "agreementsNotice": "Das Callcenter hat den aktuellen AGB und dem aktuellen Auftragsverarbeitungsvertrag für VeriQall noch nicht zugestimmt.",
+    "agreementsLink": "Lesen und zustimmen"
   },
   "overview": {
     "title": "Übersicht",
@@ -195,5 +198,74 @@
   "messages": {
     "title": "Nachrichten",
     "intro": "Unterhaltungen mit VeriQall. Alle mit Zugriff auf die Verwaltung können sie sehen."
+  },
+  "agreements": {
+    "title": "Verträge und Datenschutz",
+    "intro": "VeriQall wird von der Hi4 Solutions AS bereitgestellt. Die AGB und der Auftragsverarbeitungsvertrag bilden den Vertrag zwischen dem Callcenter und Hi4. Der Auftragsverarbeitungsvertrag regelt, wie Hi4 personenbezogene Daten im Auftrag des Callcenters verarbeitet.",
+    "documentsTitle": "Die Verträge",
+    "terms": "Allgemeine Geschäftsbedingungen für VeriQall",
+    "dpa": "Auftragsverarbeitungsvertrag",
+    "version": "Version vom {date}",
+    "accepted": "Zugestimmt von {name} am {date}, angemeldet mit {method}.",
+    "outdated": "Das Callcenter hat am {date} einer älteren Version zugestimmt. Lesen Sie die neuen und stimmen Sie ihnen zu.",
+    "missing": "Das Callcenter hat den Verträgen noch nicht zugestimmt.",
+    "methods": {
+      "bankid": "BankID",
+      "passkey": "Passkey"
+    },
+    "acceptTitle": "Den Verträgen zustimmen",
+    "readConfirm": "Ich habe die <terms>AGB</terms> und den <dpa>Auftragsverarbeitungsvertrag</dpa> gelesen und stimme ihnen im Namen von {organization} zu.",
+    "authorisedConfirm": "Ich bin berechtigt, im Namen von {organization} Verträge abzuschließen.",
+    "acceptButton": "Den Verträgen zustimmen",
+    "accepting": "Wird gespeichert …",
+    "record": "Die Zustimmung wird mit Ihrem Namen, dem Zeitpunkt, den Versionen und der Angabe gespeichert, dass Sie mit {method} angemeldet waren.",
+    "adminsOnly": "Den Verträgen stimmen die eigenen Administratoren des Callcenters zu, angemeldet mit BankID oder Passkey.",
+    "historyTitle": "Verlauf",
+    "historyVersions": "AGB {terms} · Auftragsverarbeitungsvertrag {dpa}",
+    "historyBy": "Zugestimmt von {name} am {date} mit {method}",
+    "retentionTitle": "Aufbewahrungsdauer für Aufnahmen",
+    "retentionIntro": "Aufnahmen, Transkription, KI-Prüfung und Notizen werden automatisch gelöscht, wenn die Aufbewahrungsdauer abgelaufen ist. Wählen Sie die kürzeste Dauer, die Widerrufsfristen, Beschwerden und das abdeckt, was Sie dokumentieren können müssen.",
+    "retentionLabel": "Aufbewahrungsdauer",
+    "retentionMonths": "{count} Monate",
+    "retentionNote": "Die Änderung gilt für Gespräche, die danach aufgenommen werden. Bereits aufgenommene Gespräche werden nach der Aufbewahrungsdauer gelöscht, die bei ihrer Aufnahme galt.",
+    "retentionSave": "Aufbewahrungsdauer speichern",
+    "retentionSaving": "Wird gespeichert …",
+    "retentionSaved": "Gespeichert. Gespräche, die ab jetzt aufgenommen werden, werden nach {count} Monaten gelöscht.",
+    "guideTitle": "Was das Callcenter selbst tun muss",
+    "guideIntro": "Das Callcenter ist Verantwortlicher für die Aufnahmen und die Daten seiner Kunden und Mitarbeitenden, und Hi4 ist Auftragsverarbeiter. Das müssen Sie selbst sicherstellen:",
+    "guide": {
+      "customers": {
+        "title": "Informieren Sie die Kunden über die Aufnahme",
+        "body": "Sagen Sie früh im Gespräch, wer Sie sind, warum Sie anrufen und dass das Gespräch aufgenommen und analysiert wird. Halten Sie eine Datenschutzerklärung bereit, die den Kunden sagt, was Sie mit den Aufnahmen tun, wie lange sie gespeichert werden und welche Rechte sie haben, und sagen Sie, wo sie zu finden ist."
+      },
+      "employees": {
+        "title": "Beteiligen und informieren Sie die Mitarbeitenden",
+        "body": "Aufnahme und KI-Bewertung von Gesprächen sind Kontrollmaßnahmen nach Kapitel 9 des norwegischen Arbeitsumweltgesetzes. Erörtern Sie die Einführung mit den Arbeitnehmervertretern und informieren Sie die Mitarbeitenden schriftlich über den Zweck, die Verwendung der Aufnahmen und ihre Aufbewahrungsdauer, bevor Sie VeriQall einsetzen."
+      },
+      "assessment": {
+        "title": "Bewerten Sie die Folgen für den Datenschutz",
+        "body": "Nehmen Sie die Verarbeitung in Ihr Verzeichnis von Verarbeitungstätigkeiten auf (DSGVO Artikel 30) und führen Sie eine Datenschutz-Folgenabschätzung durch (Artikel 35). Hi4 hat den Teil der Plattform bewertet und stellt Ihnen die Bewertung als Grundlage zur Verfügung (Auftragsverarbeitungsvertrag, Punkt 9). Fordern Sie sie unter <messages>Nachrichten</messages> an."
+      },
+      "access": {
+        "title": "Vergeben Sie Zugriff nach Bedarf",
+        "body": "Geben Sie jedem Benutzer eine Rolle mit nur den Berechtigungen, die seine Arbeit erfordert: Verkäufer sehen ihre eigenen Gespräche, Leiter die ihres Teams und Compliance die des ganzen Callcenters. Prüfen Sie die <users>Benutzer</users> regelmäßig und deaktivieren Sie diejenigen, die ausscheiden."
+      },
+      "requests": {
+        "title": "Beantworten Sie Anfragen von Kunden und Mitarbeitenden",
+        "body": "Betroffene können Auskunft, Berichtigung und Löschung verlangen und haben Anspruch auf eine Antwort innerhalb eines Monats. Finden Sie das Gespräch über die Referenz oder die Suche unter Gespräche. Muss ein Gespräch vor Ablauf der Aufbewahrungsdauer gelöscht werden, bitten Sie Hi4 darum; das geschieht innerhalb von zehn Arbeitstagen (Auftragsverarbeitungsvertrag, Punkt 8)."
+      },
+      "ai": {
+        "title": "Nutzen Sie die KI-Bewertungen als Unterstützung",
+        "body": "Die Markierungen und Bewertungen der KI können falsch sein. Lassen Sie eine Person das Gespräch ansehen, bevor Sie etwas tun, das für einen Mitarbeitenden oder einen Kunden Folgen hat, und verwenden Sie sie nicht allein für Entscheidungen über Mitarbeitende (DSGVO Artikel 22)."
+      },
+      "breach": {
+        "title": "Melden Sie Datenschutzverletzungen",
+        "body": "Hi4 benachrichtigt Sie spätestens 48 Stunden, nachdem uns eine Verletzung bekannt geworden ist. Sie beurteilen, ob sie innerhalb von 72 Stunden der Aufsichtsbehörde zu melden ist und ob die Betroffenen benachrichtigt werden müssen (DSGVO Artikel 33 und 34). Hi4 hilft bei den Meldungen."
+      },
+      "telesales": {
+        "title": "Schriftliche Zustimmung beim Telefonverkauf",
+        "body": "Beim Telefonverkauf an Verbraucher in Norwegen ist der Vertrag erst bindend, wenn der Kunde das Angebot schriftlich angenommen hat (§ 10 des norwegischen Widerrufsgesetzes). Mit der Verkaufsbestätigung in VeriQall stimmt der Kunde mit BankID oder Vipps zu; ob das die Anforderung bei Ihrem Verkauf erfüllt, müssen Sie selbst beurteilen."
+      }
+    }
   }
 }

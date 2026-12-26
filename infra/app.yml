@@ -786,6 +786,34 @@ Resources:
       AlarmActions: [!ImportValue {"Fn::Sub": "veriqall-${Environment}-alert-topic"}]
       OKActions: [!ImportValue {"Fn::Sub": "veriqall-${Environment}-alert-topic"}]
 
+  # Deleting personal data past its retention (packages/db/migrations/0041_retention.sql). If it
+  # stops, the privacy policy no longer holds.
+  RetentionFailedMetric:
+    Type: AWS::Logs::MetricFilter
+    Properties:
+      LogGroupName: !Ref WorkerLogGroup
+      FilterPattern: '"retention failed"'
+      MetricTransformations:
+        - MetricNamespace: !Sub VeriQall/${Environment}
+          MetricName: RetentionFailures
+          MetricValue: "1"
+
+  RetentionFailedAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: !Sub veriqall-${Environment}-retention
+      AlarmDescription: !Sub Deleting personal data past its retention failed in the veriqall-${Environment} morning run. See the worker log.
+      Namespace: !Sub VeriQall/${Environment}
+      MetricName: RetentionFailures
+      Statistic: Sum
+      Period: 3600
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      AlarmActions: [!ImportValue {"Fn::Sub": "veriqall-${Environment}-alert-topic"}]
+      OKActions: [!ImportValue {"Fn::Sub": "veriqall-${Environment}-alert-topic"}]
+
 Outputs:
   ApiUrl:
     Value: !If

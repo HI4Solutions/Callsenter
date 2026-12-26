@@ -8,6 +8,7 @@ import { Carousel, CAROUSEL_ITEM } from "@/components/landing/carousel";
 import { ChatBubble } from "@/components/landing/chat-bubble";
 import { ContactForm } from "@/components/landing/contact-form";
 import { DemoLink } from "@/components/landing/demo-link";
+import { FAQ_ITEMS, FEATURES, HOW_STEPS, ROLES, TRUST_ITEMS } from "@/components/landing/landing-content";
 import { LandingJsonLd } from "@/components/landing/landing-json-ld";
 import { MobileCta } from "@/components/landing/mobile-cta";
 import { prefersReducedMotion, useReveal, useScrollFrame } from "@/components/landing/motion";
@@ -27,7 +28,6 @@ const tint = "bg-[color-mix(in_srgb,var(--brand)_7%,var(--surface))]";
 // landing namespace; the product mock in the hero is built from the app's own Flag component, so
 // green, yellow and red mean what they mean in the app.
 export function LandingPage() {
-  const tm = useTranslations("landing.meta");
   const root = useRef<HTMLDivElement>(null);
   useReveal(root);
 
@@ -43,7 +43,7 @@ export function LandingPage() {
 
   return (
     <div ref={root} data-landing className="flex flex-col gap-20 sm:gap-24">
-      <LandingJsonLd description={tm("description")} />
+      <LandingJsonLd />
       <ScrollProgress />
       <SectionNav />
       <Hero />
@@ -263,7 +263,7 @@ function How() {
       <Section id="slik-virker-det" title={t("title")}>
         <ol ref={list} className="timeline relative flex max-w-3xl flex-col gap-10">
           <span aria-hidden className="timeline-track" />
-          {([1, 2, 3, 4, 5] as const).map((n) => (
+          {HOW_STEPS.map((n) => (
             <li key={n} data-step data-reached data-reveal className="relative grid grid-cols-[2.75rem_minmax(0,1fr)] gap-4 sm:gap-5">
               <span aria-hidden className="timeline-dot">
                 {n}
@@ -286,8 +286,8 @@ function Features() {
   const t = useTranslations("landing.features");
   return (
     <Section id="funksjoner" title={t("title")} intro={t("intro")}>
-      <Carousel count={8} grid="sm:grid-cols-2 lg:grid-cols-4">
-        {([1, 2, 3, 4, 5, 6, 7, 8] as const).map((n) => (
+      <Carousel count={FEATURES.length} grid="sm:grid-cols-2 lg:grid-cols-4">
+        {FEATURES.map((n) => (
           <li key={n} data-reveal style={stagger(n - 1)} className={`${card} ${CAROUSEL_ITEM}`}>
             <h3 className="font-semibold">{t(`f${n}Title`)}</h3>
             <p className="mt-2 text-sm text-muted">{t(`f${n}`)}</p>
@@ -302,8 +302,8 @@ function Roles() {
   const t = useTranslations("landing.roles");
   return (
     <Section title={t("title")}>
-      <Carousel count={4} grid="sm:grid-cols-2 lg:grid-cols-4">
-        {([1, 2, 3, 4] as const).map((n) => (
+      <Carousel count={ROLES.length} grid="sm:grid-cols-2 lg:grid-cols-4">
+        {ROLES.map((n) => (
           <li key={n} data-reveal style={stagger(n - 1)} className={`${card} ${CAROUSEL_ITEM}`}>
             <h3 className="text-lg font-semibold">{t(`r${n}Title`)}</h3>
             <p className="mt-2 text-muted">{t(`r${n}`)}</p>
@@ -320,8 +320,8 @@ function Trust() {
   return (
     <div className="flex flex-col gap-10">
       <Section title={t("title")} intro={t("intro")}>
-        <Carousel count={6} grid="sm:grid-cols-2 lg:grid-cols-3">
-          {([1, 2, 3, 4, 5, 6] as const).map((n) => (
+        <Carousel count={TRUST_ITEMS.length} grid="sm:grid-cols-2 lg:grid-cols-3">
+          {TRUST_ITEMS.map((n) => (
             <li key={n} data-reveal style={stagger(n - 1)} className={`${card} ${CAROUSEL_ITEM}`}>
               <h3 className="font-semibold">{t(`t${n}Title`)}</h3>
               <p className="mt-2 text-sm text-muted">{t(`t${n}`)}</p>
@@ -341,7 +341,7 @@ function Faq() {
   return (
     <Section id="sporsmal" title={t("title")}>
       <div data-reveal-group className="flex max-w-3xl flex-col gap-3">
-        {([1, 2, 3, 4, 5, 6] as const).map((n) => (
+        {FAQ_ITEMS.map((n) => (
           <details key={n} name="faq" data-reveal style={stagger(n - 1)} className="faq group rounded-xl border border-line bg-surface transition-colors open:border-brand/40">
             <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 rounded-xl px-5 py-3 font-semibold [&::-webkit-details-marker]:hidden">
               {t(`q${n}`)}

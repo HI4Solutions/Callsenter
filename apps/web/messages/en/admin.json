@@ -165,7 +165,10 @@
     "trialHint": "Leave empty for a regular customer.",
     "modules": "Modules",
     "creating": "Creating …",
-    "create": "Create call centre"
+    "create": "Create call centre",
+    "agreementsAccepted": "agreements accepted {date}",
+    "agreementsOutdated": "earlier agreements accepted {date}",
+    "agreementsMissing": "agreements not accepted"
   },
   "organization": {
     "created": "Created {date}",
@@ -204,7 +207,15 @@
     "copyLink": "Copy link",
     "invitations": "Invitations",
     "invitationMade": "Created {date}",
-    "revoke": "Revoke"
+    "revoke": "Revoke",
+    "agreements": {
+      "title": "Agreements",
+      "versions": "Current versions: terms {terms}, data processing agreement {dpa}.",
+      "none": "The call centre has not accepted the terms and the data processing agreement yet. Its admin accepts them under Administration → Agreements.",
+      "itemVersions": "Terms {terms} · data processing agreement {dpa}",
+      "itemBy": "{date} with {method}",
+      "current": "current"
+    }
   },
   "users": {
     "title": "Users",

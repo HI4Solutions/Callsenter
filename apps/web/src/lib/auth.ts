@@ -59,6 +59,9 @@ export interface Me {
   contentLocale?: Locale | null;
   contentLocaleLocked?: boolean;
   transcriptionLanguages?: string[];
+  // The user can accept the terms and the data processing agreement for the call centre, and it
+  // has not accepted the versions in force (Administrasjon → Avtaler).
+  agreementsPending?: boolean;
 }
 
 // Where a signed-in user lands when they open the login page: their starting point (superadmin

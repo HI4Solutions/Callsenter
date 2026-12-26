@@ -49,6 +49,7 @@ import {
   requestComplaintAi,
   updateComplaint,
 } from "./complaints.ts";
+import { acceptAgreements, AgreementsChanged, CannotAccept, getAgreements, setRetention } from "./agreements.ts";
 import { createConfirmation, revokeConfirmation } from "./confirmations.ts";
 import { createCustomer, getCustomer, listCustomers, updateCustomer } from "./customers.ts";
 import { createCoaching, getBenchmark, getDashboard, getQualityDashboard, getTeamDashboard, listCoaching, readCoaching } from "./dashboard.ts";
@@ -399,6 +400,17 @@ export async function handleOrg(
       }
       return reply(404, { error: "Fant ikke ressursen." });
     }
+    // The terms and the data processing agreement with Hi4, and the retention of recordings
+    // (agreements.manage, which needs BankID or a passkey). A superadmin who has stepped in sees
+    // the agreements, but cannot accept them.
+    if (path === "/org/agreements" || path === "/org/retention") {
+      await requirePermission(deps.appDb, session, "agreements.manage");
+      if (path === "/org/retention") {
+        if (method === "PUT") return reply(200, await setRetention(deps.appDb, session, body()));
+      } else if (method === "GET") return reply(200, await getAgreements(deps.appDb, session));
+      else if (method === "POST") return reply(201, await acceptAgreements(deps.appDb, session, body()));
+      return reply(404, { error: "Fant ikke ressursen." });
+    }
     // The call centre's own invoices from VeriQall (billing.read, which needs BankID or a passkey).
     if (method === "GET" && (path === "/org/invoices" || INVOICE.test(path) || INVOICE_PDF.test(path))) {
       await requirePermission(deps.appDb, session, "billing.read");
@@ -551,6 +563,12 @@ export async function handleOrg(
       });
     }
     if (error instanceof BadRequest) return reply(400, { error: error.message });
+    if (error instanceof AgreementsChanged) {
+      return reply(409, { error: "Vilkårene eller databehandleravtalen er endret. Last siden på nytt og les dem før du godtar." });
+    }
+    if (error instanceof CannotAccept) {
+      return reply(403, { error: "Bare callsenterets egne administratorer kan godta avtalene.", code: "ingen_tilgang" });
+    }
     if (error instanceof Unavailable) return reply(503, { error: "Sanntidstekst er ikke tilgjengelig nå. Opptaket fortsetter." });
     if (error instanceof NotFound) return reply(404, { error: "Fant ikke ressursen." });
     if (error instanceof ModuleDisabled) {
@@ -562,7 +580,7 @@ export async function handleOrg(
     if (code === "42501" && path.startsWith("/org/roles")) {
       return reply(403, { error: "Du kan ikke gi en rolle rettigheter du ikke har selv." });
     }
-    if (code === "42501" && /^\/org\/(customers|products|sales|calls|report-templates|complaints|dashboard|coaching)(\/|$)/.test(path)) {
+    if (code === "42501" && /^\/org\/(customers|products|sales|calls|report-templates|complaints|dashboard|coaching|agreements|retention)(\/|$)/.test(path)) {
       return reply(403, { error: "Du har ikke tilgang til dette.", code: "ingen_tilgang" });
     }
     if (code === "42501") return reply(403, { error: "Du kan ikke gi en rolle med rettigheter du ikke har selv." });

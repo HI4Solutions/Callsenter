@@ -165,7 +165,10 @@
     "trialHint": "Lämna tomt för en vanlig kund.",
     "modules": "Moduler",
     "creating": "Skapar …",
-    "create": "Skapa callcenter"
+    "create": "Skapa callcenter",
+    "agreementsAccepted": "avtalen godkända {date}",
+    "agreementsOutdated": "äldre avtal godkända {date}",
+    "agreementsMissing": "avtalen inte godkända"
   },
   "organization": {
     "created": "Skapat {date}",
@@ -204,7 +207,15 @@
     "copyLink": "Kopiera länk",
     "invitations": "Inbjudningar",
     "invitationMade": "Skapad {date}",
-    "revoke": "Återkalla"
+    "revoke": "Återkalla",
+    "agreements": {
+      "title": "Avtal",
+      "versions": "Gällande versioner: villkor {terms}, personuppgiftsbiträdesavtal {dpa}.",
+      "none": "Callcentret har inte godkänt villkoren och personuppgiftsbiträdesavtalet ännu. Callcentrets administratör godkänner dem under Administration → Avtal.",
+      "itemVersions": "Villkor {terms} · personuppgiftsbiträdesavtal {dpa}",
+      "itemBy": "{date} med {method}",
+      "current": "gällande"
+    }
   },
   "users": {
     "title": "Användare",

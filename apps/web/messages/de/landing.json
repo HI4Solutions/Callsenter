@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Dokumentierter und bestätigter Telefonverkauf",
-    "description": "VeriQall nimmt Verkaufsgespräche auf, transkribiert und prüft sie mit KI, lässt den Kunden den Kauf mit BankID oder Vipps bestätigen und sammelt die Dokumentation für Nachverfolgung, Beschwerden und Coaching."
+    "description": "VeriQall nimmt Verkaufsgespräche auf, transkribiert und prüft sie mit KI. Der Kunde bestätigt den Kauf mit BankID oder Vipps, und alles wird dokumentiert."
   },
   "nav": {
     "label": "Auf dieser Seite",
@@ -21,7 +21,7 @@
     "fact3": "Fünf Sprachen in der App, über 60 in der Transkription"
   },
   "demo": {
-    "caption": "Die KI-Prüfung, wie der Verkäufer sie während des Gesprächs sieht.",
+    "caption": "Die KI-Prüfung nach dem Gespräch und die Annahme durch den Kunden.",
     "title": "KI-Prüfung",
     "template": "Mobil Fri 10 GB",
     "reference": "Referenz VQ-7K3M-Q9TX",
@@ -54,7 +54,7 @@
     "step2Title": "Transkription während des Gesprächs",
     "step2": "Der Text kommt innerhalb von Sekunden, mit Zeitstempeln und Verknüpfung zum Audio. Über 60 Sprachen und eine Suche, die jedes Gespräch wiederfindet.",
     "step3Title": "KI-Prüfung gegen die Produktvorlage",
-    "step3": "Preis, Laufzeit, Widerrufsrecht sowie genehmigte und verbotene Formulierungen werden gegen die Vorlage des Produkts geprüft. Die Warnleuchten zeigen während des Gesprächs Grün, Gelb oder Rot, damit der Verkäufer nachbessern kann, bevor der Kunde auflegt.",
+    "step3": "Preis, Laufzeit, Widerrufsrecht sowie genehmigte und verbotene Formulierungen werden gegen die Vorlage des Produkts geprüft. Während des Gesprächs sieht der Verkäufer, was gesagt werden muss, und direkt danach zeigen die Warnleuchten Grün, Gelb oder Rot, mit Zitat und Zeitpunkt.",
     "step4Title": "Der Kunde bestätigt mit BankID oder Vipps",
     "step4": "Der Kunde erhält einen Link, sieht das Angebot mit Preis, Laufzeit und Widerrufsfrist und nimmt an oder lehnt ab. Nur der Käufer selbst kann annehmen, und der Beweis wird so gespeichert, dass er nie geändert werden kann.",
     "step4Note": "Zusatzmodul. Nutzen Sie ein eigenes System zur Bestätigung, fügt der Verkäufer dort die Referenz des Gesprächs ein.",
@@ -65,7 +65,7 @@
     "title": "Alles, was das Callcenter braucht",
     "intro": "Die Module werden pro Callcenter freigeschaltet, sodass Sie für das zahlen, was Sie nutzen.",
     "f1Title": "Verkaufsstudio",
-    "f1": "Warnleuchten pro Pflichtpunkt, Live-Transkription, eine Notiz, die während des Gesprächs entsteht, und eine Referenz, die Sie in Ihr eigenes Verkaufssystem einfügen.",
+    "f1": "Die Punkte, die gesagt werden müssen, Transkription während des Gesprächs, Warnleuchten und Notiz direkt danach und eine Referenz, die Sie in Ihr eigenes Verkaufssystem einfügen.",
     "f2Title": "Produktvorlagen",
     "f2": "Preis, Bedingungen, Pflichtpunkte und verbotene Formulierungen pro Produkt. Versioniert, sodass jedes Gespräch an der damals gültigen Vorlage gemessen wird.",
     "f3Title": "Notizen und Berichte",
@@ -84,7 +84,7 @@
   "roles": {
     "title": "Für das ganze Callcenter gemacht",
     "r1Title": "Der Verkäufer",
-    "r1": "Sieht die Leuchten während des Gesprächs, bekommt die Notiz geschrieben und muss das Gespräch später nie suchen.",
+    "r1": "Sieht während des Gesprächs, was gesagt werden muss, bekommt die Bewertung und die Notiz direkt danach und muss das Gespräch später nie suchen.",
     "r2Title": "Die Leitung",
     "r2": "Sieht das Team im Überblick, wer Nachverfolgung braucht, und gibt Feedback zu konkreten Gesprächen.",
     "r3Title": "Compliance",
@@ -96,11 +96,11 @@
     "title": "Gebaut, um Beweis zu sein",
     "intro": "Die Dokumentation muss standhalten, wenn jemand einen Verkauf bestreitet. Deshalb ist VeriQall von Grund auf mit Nachverfolgung, Verschlüsselung und Zugriffskontrolle gebaut.",
     "t1Title": "In der EU gespeichert",
-    "t1": "Aufnahmen, Transkriptionen und Daten werden verschlüsselt bei AWS in Stockholm gespeichert. Die Transkription erfolgt in der EU, und die KI-Prüfung läuft bei AWS in derselben Region.",
+    "t1": "Aufnahmen, Transkriptionen und Daten werden verschlüsselt bei AWS in Stockholm gespeichert. Die Transkription und die KI-Prüfung erfolgen in der EU.",
     "t2Title": "Jedes Callcenter sieht nur das eigene",
     "t2": "Die Daten sind pro Callcenter bis hinunter in die Datenbank getrennt, nicht nur in der App.",
     "t3Title": "Anmeldung mit BankID, Vipps und Passkey",
-    "t3": "Administrative Aufgaben erfordern eine mit BankID gestartete Sitzung.",
+    "t3": "Administrative Aufgaben erfordern eine mit BankID oder Passkey gestartete Sitzung.",
     "t4Title": "Alles wird nachverfolgt",
     "t4": "Jede Änderung steht in einem unveränderlichen Revisionsprotokoll, jedes Abspielen einer Aufnahme in einem Zugriffsprotokoll.",
     "t5Title": "Beweise, die sich nicht ändern lassen",
@@ -148,5 +148,8 @@
   },
   "carousel": {
     "goTo": "Karte {n} von {total} anzeigen"
+  },
+  "llms": {
+    "links": "Links"
   }
 }

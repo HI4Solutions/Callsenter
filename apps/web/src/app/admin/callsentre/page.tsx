@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
-import { MODULE_KEYS } from "@veriqall/shared";
+import { coversCurrentAgreements, MODULE_KEYS } from "@veriqall/shared";
 import { useTranslations } from "next-intl";
 import {
   ErrorMessage,
@@ -15,6 +15,7 @@ import {
 import { StatusBadge } from "@/components/admin/status-badge";
 import {
   adminFetch,
+  formatDate,
   formatDateTime,
   organizationState,
   type OrganizationSummary,
@@ -116,7 +117,8 @@ export default function CallCentresPage() {
                           ? t("lastLogin", {
                               date: formatDateTime(org.lastLoginAt),
                             })
-                          : t("noLogins")}
+                          : t("noLogins")}{" "}
+                        · <AgreementState acceptance={org.lastAcceptance} />
                       </p>
                     </div>
                     <StatusBadge tone={state.tone}>
@@ -132,6 +134,24 @@ export default function CallCentresPage() {
         )}
       </div>
     </section>
+  );
+}
+
+// Whether the call centre has accepted the terms and the data processing agreement in force.
+function AgreementState({
+  acceptance,
+}: {
+  acceptance: OrganizationSummary["lastAcceptance"];
+}) {
+  const t = useTranslations("admin.organizations");
+  if (!acceptance) return <>{t("agreementsMissing")}</>;
+  const date = formatDate(acceptance.acceptedAt);
+  return (
+    <>
+      {coversCurrentAgreements(acceptance)
+        ? t("agreementsAccepted", { date })
+        : t("agreementsOutdated", { date })}
+    </>
   );
 }
 

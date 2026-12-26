@@ -77,7 +77,7 @@ If you accept an offer via a link, you identify yourself with BankID or Vipps. T
 
 ### 2.4 The customer relationship and invoicing {#fakturering}
 
-About the call centre as a customer, we store the company name, organisation number, customer number, contact person, invoice address and invoice email, agreements, packages and modules, usage, invoices, payments and credit notes. Invoices are sent by email, and each dispatch is logged.
+About the call centre as a customer, we store the company name, organisation number, customer number, contact person, invoice address and invoice email, agreements, packages and modules, usage, invoices, payments and credit notes. Invoices are sent by email, and each dispatch is logged. When an administrator accepts the terms and the data processing agreement on the call centre's behalf, we store their name, the time, the versions, the language and whether they were signed in with BankID or a passkey, as documentation of the agreement.
 
 - Legal basis: the agreement with the call centre (Article 6(1)(b)) and the Norwegian Bookkeeping Act (bokføringsloven) (point (c)).
 - Retention period: accounting records are kept for five years after the end of the financial year, as the Bookkeeping Act requires. Other data about the customer relationship is kept for as long as the relationship lasts, and thereafter for as long as is needed to wind it up and handle any claims.

@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Dokumentert og verifisert telefonsalg",
-    "description": "VeriQall tar opp, transkriberer og kontrollerer salgssamtaler med AI, lar kunden bekrefte kjøpet med BankID eller Vipps, og samler dokumentasjonen for oppfølging, klager og coaching."
+    "description": "VeriQall tar opp, transkriberer og kontrollerer salgssamtaler med AI, lar kunden bekrefte kjøpet med BankID eller Vipps, og samler dokumentasjonen."
   },
   "nav": {
     "label": "Innhold på siden",
@@ -21,7 +21,7 @@
     "fact3": "Fem språk i appen, over 60 i transkripsjonen"
   },
   "demo": {
-    "caption": "AI-kontrollen slik selgeren ser den mens samtalen pågår.",
+    "caption": "AI-kontrollen etter samtalen, og kundens aksept.",
     "title": "AI-kontroll",
     "template": "Mobil Fri 10 GB",
     "reference": "Referanse VQ-7K3M-Q9TX",
@@ -54,7 +54,7 @@
     "step2Title": "Transkripsjon mens samtalen pågår",
     "step2": "Teksten kommer i løpet av sekunder, med tidsstempel og kobling til lyden. Over 60 språk, og et søk som finner igjen hver samtale.",
     "step3Title": "AI-kontroll mot produktmalen",
-    "step3": "Pris, bindingstid, angrerett og godkjente og forbudte formuleringer sjekkes mot malen for produktet. Varsellampene lyser grønt, gult eller rødt mens samtalen pågår, så selgeren kan rette opp før kunden legger på.",
+    "step3": "Pris, bindingstid, angrerett og godkjente og forbudte formuleringer sjekkes mot malen for produktet. Under samtalen ser selgeren hva som må sies, og rett etter lyser varsellampene grønt, gult eller rødt, med sitat og tidspunkt.",
     "step4Title": "Kunden bekrefter med BankID eller Vipps",
     "step4": "Kunden får en lenke, ser tilbudet med pris, binding og angrefrist, og godtar eller avslår. Bare kjøperen selv kan godta, og beviset lagres slik at det aldri kan endres.",
     "step4Note": "Tilleggsmodul. Bruker dere et eget system for bekreftelse, limer selgeren inn samtalens referanse der.",
@@ -65,7 +65,7 @@
     "title": "Alt callsenteret trenger",
     "intro": "Modulene slås på per callsenter, så dere betaler for det dere bruker.",
     "f1Title": "Salgsstudio",
-    "f1": "Varsellamper per obligatorisk punkt, transkripsjon live, et notat som skrives mens du snakker, og en referanse du limer inn i eget salgssystem.",
+    "f1": "Punktene som må sies, transkripsjon mens du snakker, varsellamper og notat rett etter samtalen, og en referanse du limer inn i eget salgssystem.",
     "f2Title": "Produktmaler",
     "f2": "Pris, vilkår, obligatoriske punkter og forbudte formuleringer per produkt. Versjonert, så hver samtale måles mot malen som gjaldt da.",
     "f3Title": "Notater og rapporter",
@@ -84,7 +84,7 @@
   "roles": {
     "title": "Laget for hele callsenteret",
     "r1Title": "Selgeren",
-    "r1": "Ser lampene mens samtalen pågår, får notatet skrevet, og slipper å lete etter samtalen senere.",
+    "r1": "Ser hva som må sies mens samtalen pågår, får vurderingen og notatet rett etter, og slipper å lete etter samtalen senere.",
     "r2Title": "Lederen",
     "r2": "Ser teamet samlet, hvem som trenger oppfølging, og gir tilbakemelding på konkrete samtaler.",
     "r3Title": "Compliance",
@@ -96,11 +96,11 @@
     "title": "Bygget for å være bevis",
     "intro": "Dokumentasjonen skal holde når noen bestrider et salg. Derfor er VeriQall bygget med sporing, kryptering og tilgangsstyring fra grunnen.",
     "t1Title": "Lagret i EU",
-    "t1": "Opptak, transkripsjoner og data lagres kryptert hos AWS i Stockholm. Transkripsjonen skjer i EU, og AI-kontrollen kjører hos AWS i samme region.",
+    "t1": "Opptak, transkripsjoner og data lagres kryptert hos AWS i Stockholm. Transkripsjonen og AI-kontrollen skjer i EU.",
     "t2Title": "Hvert callsenter ser bare sitt",
     "t2": "Dataene er skilt per callsenter helt ned i databasen, ikke bare i appen.",
     "t3Title": "Innlogging med BankID, Vipps og passkey",
-    "t3": "Administrative oppgaver krever en økt startet med BankID.",
+    "t3": "Administrative oppgaver krever en økt startet med BankID eller passkey.",
     "t4Title": "Alt spores",
     "t4": "Hver endring står i en revisjonslogg som ikke kan endres, og hver avspilling av et opptak i en tilgangslogg.",
     "t5Title": "Bevis som ikke kan endres",
@@ -148,5 +148,8 @@
   },
   "carousel": {
     "goTo": "Vis kort {n} av {total}"
+  },
+  "llms": {
+    "links": "Lenker"
   }
 }
