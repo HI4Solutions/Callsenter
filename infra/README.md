@@ -59,6 +59,7 @@ Alarmene sender til SNS-emnet `veriqall-<miljø>-alerts`, som sender e-post til 
 | `veriqall-<miljø>-worker-throttles` | workeren har nådd taket (`WorkerConcurrency`), så biter venter |
 | `veriqall-<miljø>-daily-run` | EventBridge fikk ikke startet morgenkjøringen |
 | `veriqall-<miljø>-billing` | faktureringen i morgenkjøringen eller en faktura-e-post feilet (se workerens logg) |
+| `veriqall-<miljø>-retention` | slettingen av personopplysninger etter lagringstiden i morgenkjøringen feilet (se workerens logg og `0041_retention.sql`) |
 | `veriqall-<miljø>-db-cpu` | databasen har brukt over 80 % CPU i 15 minutter |
 | `veriqall-<miljø>-db-storage` | databasen har under 2 GB ledig lagring |
 | `veriqall-<miljø>-db-connections` | over 60 tilkoblinger (`DbConnectionsAlarmThreshold`, db.t4g.micro tåler rundt 80) |
