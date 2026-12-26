@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Dokumenteret og verificeret telefonsalg",
-    "description": "VeriQall optager, transskriberer og kontrollerer salgssamtaler med AI, lader kunden bekræfte købet med BankID eller Vipps og samler dokumentationen til opfølgning, klager og coaching."
+    "description": "VeriQall optager, transskriberer og kontrollerer salgssamtaler med AI, lader kunden bekræfte købet med BankID eller Vipps og samler dokumentationen."
   },
   "nav": {
     "label": "På denne side",
@@ -21,7 +21,7 @@
     "fact3": "Fem sprog i appen, over 60 i transskriptionen"
   },
   "demo": {
-    "caption": "AI-kontrollen, som sælgeren ser den, mens samtalen er i gang.",
+    "caption": "AI-kontrollen efter samtalen og kundens accept.",
     "title": "AI-kontrol",
     "template": "Mobil Fri 10 GB",
     "reference": "Reference VQ-7K3M-Q9TX",
@@ -54,7 +54,7 @@
     "step2Title": "Transskription, mens samtalen er i gang",
     "step2": "Teksten kommer inden for få sekunder, med tidsstempel og kobling til lyden. Over 60 sprog og en søgning, der finder hver samtale igen.",
     "step3Title": "AI-kontrol mod produktskabelonen",
-    "step3": "Pris, bindingsperiode, fortrydelsesret samt godkendte og forbudte formuleringer tjekkes mod skabelonen for produktet. Advarselslamperne lyser grønt, gult eller rødt, mens samtalen er i gang, så sælgeren kan rette op, før kunden lægger på.",
+    "step3": "Pris, bindingsperiode, fortrydelsesret samt godkendte og forbudte formuleringer tjekkes mod skabelonen for produktet. Under samtalen ser sælgeren, hvad der skal siges, og lige efter lyser advarselslamperne grønt, gult eller rødt, med citat og tidspunkt.",
     "step4Title": "Kunden bekræfter med BankID eller Vipps",
     "step4": "Kunden får et link, ser tilbuddet med pris, binding og fortrydelsesfrist og accepterer eller afviser. Kun køberen selv kan acceptere, og beviset gemmes, så det aldrig kan ændres.",
     "step4Note": "Tillægsmodul. Bruger I jeres eget system til bekræftelse, indsætter sælgeren samtalens reference dér.",
@@ -65,7 +65,7 @@
     "title": "Alt, hvad callcentret har brug for",
     "intro": "Modulerne slås til pr. callcenter, så I betaler for det, I bruger.",
     "f1Title": "Salgsstudie",
-    "f1": "Advarselslamper pr. obligatorisk punkt, transskription live, et notat, der skrives, mens du taler, og en reference, du indsætter i jeres eget salgssystem.",
+    "f1": "Punkterne, der skal siges, transskription, mens du taler, advarselslamper og notat lige efter samtalen, og en reference, du indsætter i jeres eget salgssystem.",
     "f2Title": "Produktskabeloner",
     "f2": "Pris, vilkår, obligatoriske punkter og forbudte formuleringer pr. produkt. Versioneret, så hver samtale måles mod den skabelon, der gjaldt dengang.",
     "f3Title": "Notater og rapporter",
@@ -84,7 +84,7 @@
   "roles": {
     "title": "Lavet til hele callcentret",
     "r1Title": "Sælgeren",
-    "r1": "Ser lamperne, mens samtalen er i gang, får notatet skrevet og skal aldrig lede efter samtalen senere.",
+    "r1": "Ser, hvad der skal siges, mens samtalen er i gang, får vurderingen og notatet lige efter og skal aldrig lede efter samtalen senere.",
     "r2Title": "Lederen",
     "r2": "Ser teamet samlet, hvem der har brug for opfølgning, og giver feedback på konkrete samtaler.",
     "r3Title": "Compliance",
@@ -96,11 +96,11 @@
     "title": "Bygget til at være bevis",
     "intro": "Dokumentationen skal holde, når nogen bestrider et salg. Derfor er VeriQall bygget med sporing, kryptering og adgangsstyring fra bunden.",
     "t1Title": "Lagret i EU",
-    "t1": "Optagelser, transskriptioner og data lagres krypteret hos AWS i Stockholm. Transskriptionen sker i EU, og AI-kontrollen kører hos AWS i samme region.",
+    "t1": "Optagelser, transskriptioner og data lagres krypteret hos AWS i Stockholm. Transskriptionen og AI-kontrollen sker i EU.",
     "t2Title": "Hvert callcenter ser kun sit eget",
     "t2": "Data er adskilt pr. callcenter helt ned i databasen, ikke kun i appen.",
     "t3Title": "Login med BankID, Vipps og passkey",
-    "t3": "Administrative opgaver kræver en session, der er startet med BankID.",
+    "t3": "Administrative opgaver kræver en session, der er startet med BankID eller passkey.",
     "t4Title": "Alt spores",
     "t4": "Hver ændring står i en revisionslog, der ikke kan ændres, og hver afspilning af en optagelse i en adgangslog.",
     "t5Title": "Beviser, der ikke kan ændres",
@@ -148,5 +148,8 @@
   },
   "carousel": {
     "goTo": "Vis kort {n} af {total}"
+  },
+  "llms": {
+    "links": "Links"
   }
 }

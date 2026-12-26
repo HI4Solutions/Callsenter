@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Documented and verified telephone sales",
-    "description": "VeriQall records, transcribes and checks sales calls with AI, lets the customer confirm the purchase with BankID or Vipps, and gathers the documentation for follow-up, complaints and coaching."
+    "description": "VeriQall records, transcribes and checks sales calls with AI, lets the customer confirm the purchase with BankID or Vipps, and gathers the documentation."
   },
   "nav": {
     "label": "On this page",
@@ -21,7 +21,7 @@
     "fact3": "Five languages in the app, over 60 in transcription"
   },
   "demo": {
-    "caption": "The AI control as the seller sees it while the call is in progress.",
+    "caption": "The AI control after the call, and the customer's acceptance.",
     "title": "AI control",
     "template": "Mobil Fri 10 GB",
     "reference": "Reference VQ-7K3M-Q9TX",
@@ -54,7 +54,7 @@
     "step2Title": "Transcription while the call is in progress",
     "step2": "The text arrives within seconds, with timestamps and links to the audio. Over 60 languages, and a search that finds every call again.",
     "step3Title": "AI control against the product template",
-    "step3": "Price, binding period, right of withdrawal, and approved and forbidden phrases are checked against the template for the product. The warning lamps turn green, yellow or red while the call is in progress, so the seller can put things right before the customer hangs up.",
+    "step3": "Price, binding period, right of withdrawal, and approved and forbidden phrases are checked against the template for the product. During the call the seller sees what must be said, and right after it the warning lamps turn green, yellow or red, with a quote and the time.",
     "step4Title": "The customer confirms with BankID or Vipps",
     "step4": "The customer gets a link, sees the offer with price, binding period and withdrawal deadline, and accepts or declines. Only the buyer can accept, and the evidence is stored so that it can never be changed.",
     "step4Note": "Add-on module. If you use your own system for confirmation, the seller pastes the call’s reference there.",
@@ -65,7 +65,7 @@
     "title": "Everything the call centre needs",
     "intro": "Modules are switched on per call centre, so you pay for what you use.",
     "f1Title": "Sales studio",
-    "f1": "Warning lamps per required point, live transcription, a note written while you talk, and a reference you paste into your own sales system.",
+    "f1": "The points that must be said, transcription while you talk, warning lamps and a note right after the call, and a reference you paste into your own sales system.",
     "f2Title": "Product templates",
     "f2": "Price, terms, required points and forbidden phrases per product. Versioned, so every call is measured against the template that applied at the time.",
     "f3Title": "Notes and reports",
@@ -84,7 +84,7 @@
   "roles": {
     "title": "Made for the whole call centre",
     "r1Title": "The seller",
-    "r1": "Sees the lamps while the call is in progress, gets the note written, and never has to hunt for the call later.",
+    "r1": "Sees what must be said while the call is in progress, gets the assessment and the note right after, and never has to hunt for the call later.",
     "r2Title": "The manager",
     "r2": "Sees the team as a whole, who needs follow-up, and gives feedback on specific calls.",
     "r3Title": "Compliance",
@@ -96,11 +96,11 @@
     "title": "Built to be evidence",
     "intro": "The documentation has to hold when someone disputes a sale. That is why VeriQall is built with tracking, encryption and access control from the ground up.",
     "t1Title": "Stored in the EU",
-    "t1": "Recordings, transcripts and data are stored encrypted at AWS in Stockholm. Transcription takes place in the EU, and the AI control runs at AWS in the same region.",
+    "t1": "Recordings, transcripts and data are stored encrypted at AWS in Stockholm. Transcription and the AI control take place in the EU.",
     "t2Title": "Each call centre sees only its own",
     "t2": "Data is separated per call centre all the way down in the database, not just in the app.",
     "t3Title": "Log in with BankID, Vipps and passkeys",
-    "t3": "Administrative tasks require a session started with BankID.",
+    "t3": "Administrative tasks require a session started with BankID or a passkey.",
     "t4Title": "Everything is tracked",
     "t4": "Every change is written to an audit log that cannot be altered, and every playback of a recording to an access log.",
     "t5Title": "Evidence that cannot be changed",
@@ -148,5 +148,8 @@
   },
   "carousel": {
     "goTo": "Show card {n} of {total}"
+  },
+  "llms": {
+    "links": "Links"
   }
 }

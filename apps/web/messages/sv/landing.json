@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Dokumenterad och verifierad telefonförsäljning",
-    "description": "VeriQall spelar in, transkriberar och kontrollerar säljsamtal med AI, låter kunden bekräfta köpet med BankID eller Vipps och samlar dokumentationen för uppföljning, klagomål och coachning."
+    "description": "VeriQall spelar in, transkriberar och kontrollerar säljsamtal med AI, låter kunden bekräfta köpet med BankID eller Vipps och samlar dokumentationen."
   },
   "nav": {
     "label": "På den här sidan",
@@ -21,7 +21,7 @@
     "fact3": "Fem språk i appen, över 60 i transkriptionen"
   },
   "demo": {
-    "caption": "AI-kontrollen så som säljaren ser den medan samtalet pågår.",
+    "caption": "AI-kontrollen efter samtalet, och kundens godkännande.",
     "title": "AI-kontroll",
     "template": "Mobil Fri 10 GB",
     "reference": "Referens VQ-7K3M-Q9TX",
@@ -54,7 +54,7 @@
     "step2Title": "Transkription medan samtalet pågår",
     "step2": "Texten kommer inom några sekunder, med tidsstämpel och koppling till ljudet. Över 60 språk, och en sökning som hittar varje samtal igen.",
     "step3Title": "AI-kontroll mot produktmallen",
-    "step3": "Pris, bindningstid, ångerrätt samt godkända och förbjudna formuleringar kontrolleras mot mallen för produkten. Varningslamporna lyser grönt, gult eller rött medan samtalet pågår, så att säljaren kan rätta till det innan kunden lägger på.",
+    "step3": "Pris, bindningstid, ångerrätt samt godkända och förbjudna formuleringar kontrolleras mot mallen för produkten. Under samtalet ser säljaren vad som måste sägas, och direkt efteråt lyser varningslamporna grönt, gult eller rött, med citat och tidpunkt.",
     "step4Title": "Kunden bekräftar med BankID eller Vipps",
     "step4": "Kunden får en länk, ser erbjudandet med pris, bindningstid och ångerfrist och godkänner eller avböjer. Bara köparen själv kan godkänna, och beviset lagras så att det aldrig kan ändras.",
     "step4Note": "Tilläggsmodul. Använder ni ett eget system för bekräftelse klistrar säljaren in samtalets referens där.",
@@ -65,7 +65,7 @@
     "title": "Allt callcentret behöver",
     "intro": "Modulerna slås på per callcenter, så ni betalar för det ni använder.",
     "f1Title": "Säljstudio",
-    "f1": "Varningslampor per obligatorisk punkt, transkription live, en anteckning som skrivs medan du pratar, och en referens du klistrar in i ert eget säljsystem.",
+    "f1": "Punkterna som måste sägas, transkription medan du pratar, varningslampor och anteckning direkt efter samtalet, och en referens du klistrar in i ert eget säljsystem.",
     "f2Title": "Produktmallar",
     "f2": "Pris, villkor, obligatoriska punkter och förbjudna formuleringar per produkt. Versionerade, så att varje samtal mäts mot mallen som gällde då.",
     "f3Title": "Anteckningar och rapporter",
@@ -84,7 +84,7 @@
   "roles": {
     "title": "Gjord för hela callcentret",
     "r1Title": "Säljaren",
-    "r1": "Ser lamporna medan samtalet pågår, får anteckningen skriven och behöver aldrig leta efter samtalet senare.",
+    "r1": "Ser vad som måste sägas medan samtalet pågår, får bedömningen och anteckningen direkt efteråt och behöver aldrig leta efter samtalet senare.",
     "r2Title": "Chefen",
     "r2": "Ser teamet samlat, vem som behöver uppföljning, och ger återkoppling på konkreta samtal.",
     "r3Title": "Compliance",
@@ -96,11 +96,11 @@
     "title": "Byggd för att vara bevis",
     "intro": "Dokumentationen ska hålla när någon ifrågasätter en försäljning. Därför är VeriQall byggd med spårning, kryptering och åtkomstkontroll från grunden.",
     "t1Title": "Lagrad i EU",
-    "t1": "Inspelningar, transkriptioner och data lagras krypterade hos AWS i Stockholm. Transkriptionen sker i EU, och AI-kontrollen körs hos AWS i samma region.",
+    "t1": "Inspelningar, transkriptioner och data lagras krypterade hos AWS i Stockholm. Transkriptionen och AI-kontrollen sker i EU.",
     "t2Title": "Varje callcenter ser bara sitt eget",
     "t2": "Data är åtskilda per callcenter hela vägen ner i databasen, inte bara i appen.",
     "t3Title": "Inloggning med BankID, Vipps och passkey",
-    "t3": "Administrativa uppgifter kräver en session som startats med BankID.",
+    "t3": "Administrativa uppgifter kräver en session som startats med BankID eller passkey.",
     "t4Title": "Allt spåras",
     "t4": "Varje ändring står i en revisionslogg som inte kan ändras, och varje uppspelning av en inspelning i en åtkomstlogg.",
     "t5Title": "Bevis som inte kan ändras",
@@ -148,5 +148,8 @@
   },
   "carousel": {
     "goTo": "Visa kort {n} av {total}"
+  },
+  "llms": {
+    "links": "Länkar"
   }
 }
