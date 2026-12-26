@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useEffect, useId, useRef, useState } from "react";
 import { Icon, type IconName } from "@/components/icons";
-import { DOCK_MAX_ENTRIES, dockCapacity, splitDock } from "@/lib/dock";
+import { DOCK_MAX_ENTRIES, dockCapacity, keepScroll, splitDock, watchBack } from "@/lib/dock";
 
 export interface Tab {
   label: string;
@@ -77,13 +77,17 @@ export function TabNav({ label, tabs, labelsFrom }: { label: string; tabs: Tab[]
   );
 }
 
-// iPhone Duo, in the installed app (lib/dock.ts): the same tabs as a dock in the column on the
-// right, where iOS has its tab bars: lowest in the column, below the Dynamic Island, the clock and
-// the Wi-Fi, which the dock's box keeps clear of. Symbols only, as Apple's guidelines ask for
-// vertical bars, with the name for screen readers. At most five entries: with more tabs, the
-// first four and "More", whose list opens beside the dock. Hidden everywhere else (globals.css),
-// and never printed.
+// iPhone Duo, in the installed app (lib/dock.ts): the column on the right, laid out as Apple's
+// guidelines lay out apps' controls there. Below the Dynamic Island, the clock and the Wi-Fi,
+// which the column's box keeps clear of: Back at the top, while there is a page to go back to,
+// and the same tabs as a dock lowest in the column. Symbols only, as Apple asks for vertical bars,
+// with the name for screen readers. At most five entries in the dock: with more tabs, the first
+// four and "More", whose list opens beside the dock. Hidden everywhere else (globals.css), and
+// never printed.
 type LinkTab = Tab & { href: string };
+
+const DOCK_BACK =
+  "flex size-12 items-center justify-center rounded-full border border-line bg-surface text-fg shadow-sm transition-[background-color,transform] hover:bg-bg active:scale-95 motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand";
 
 const DOCK_ENTRY =
   "flex size-12 items-center justify-center rounded-[1.1rem] transition-[background-color,transform] active:scale-95 motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand";
@@ -108,6 +112,19 @@ function SideDock({ label, tabs }: { label: string; tabs: LinkTab[] }) {
   const menu = useRef<HTMLDivElement>(null);
   const menuId = useId();
   const [capacity, setCapacity] = useState(DOCK_MAX_ENTRIES);
+  const [canGoBack, setCanGoBack] = useState(false);
+  useEffect(() => watchBack(window.navigation, setCanGoBack), []);
+  // The page scrolls inside <body> while the dock is shown (globals.css).
+  useEffect(
+    () =>
+      keepScroll(
+        window.navigation,
+        document.body,
+        () => document.documentElement.hasAttribute("data-dock"),
+        (run) => requestAnimationFrame(run),
+      ),
+    [],
+  );
   // How many entries the column holds: fewer when it is short, as in landscape on the outer
   // display. Measured whenever the dock changes size (it has none while hidden); folding,
   // unfolding and turning the phone also close the list under "More".
@@ -129,32 +146,45 @@ function SideDock({ label, tabs }: { label: string; tabs: LinkTab[] }) {
     <nav
       ref={nav}
       aria-label={label}
-      className="side-dock fixed inset-y-0 right-0 z-30 w-(--dock-width) flex-col items-center justify-end pt-[max(33dvh,11.5rem,calc(env(safe-area-inset-top)+0.75rem))] pr-3 pb-[max(20dvh,calc(env(safe-area-inset-bottom)+0.75rem))] print:hidden"
+      // Without tabs, the column is empty until there is a page to go back to (Min konto).
+      aria-hidden={tabs.length === 0 && !canGoBack ? true : undefined}
+      className="side-dock fixed inset-y-0 right-0 z-30 w-(--dock-width) flex-col items-center pt-[max(33dvh,11.5rem,calc(env(safe-area-inset-top)+0.75rem))] pr-3 pb-[max(10dvh,calc(env(safe-area-inset-bottom)+0.75rem))] print:hidden"
     >
-      <ul className="flex max-h-full flex-col gap-2 overflow-y-auto rounded-[1.875rem] border border-line bg-surface p-2 shadow-sm [scrollbar-width:none]">
-        {shown.map((tab) => (
-          <li key={tab.href} className="flex">
-            <Link href={tab.href} aria-current={tab.active ? "page" : undefined} title={tab.label} className={dockEntry(tab.active)}>
-              <Icon name={tab.icon} className="size-6" />
-              <span className="sr-only">{tab.label}</span>
-            </Link>
-          </li>
-        ))}
-        {more.length > 0 && (
-          <li className="flex">
-            {/* Filled when the page is one of those under it, as iOS does with More. */}
-            <button
-              type="button"
-              popoverTarget={menuId}
-              title={t("more")}
-              className={dockEntry(more.some((tab) => tab.active))}
-            >
-              <Icon name="more" className="size-6" />
-              <span className="sr-only">{t("more")}</span>
-            </button>
-          </li>
+      {/* Back, at the top of the column. Its place is kept when there is nothing to go back to. */}
+      <div className="mb-2 flex size-12 shrink-0">
+        {canGoBack && (
+          <button type="button" onClick={() => window.history.back()} title={t("back")} className={DOCK_BACK}>
+            <Icon name="back" className="size-6" />
+            <span className="sr-only">{t("back")}</span>
+          </button>
         )}
-      </ul>
+      </div>
+      {tabs.length > 0 && (
+        <ul className="mt-auto flex min-h-0 flex-col gap-2 overflow-y-auto rounded-[1.875rem] border border-line bg-surface p-2 shadow-sm [scrollbar-width:none]">
+          {shown.map((tab) => (
+            <li key={tab.href} className="flex">
+              <Link href={tab.href} aria-current={tab.active ? "page" : undefined} title={tab.label} className={dockEntry(tab.active)}>
+                <Icon name={tab.icon} className="size-6" />
+                <span className="sr-only">{tab.label}</span>
+              </Link>
+            </li>
+          ))}
+          {more.length > 0 && (
+            <li className="flex">
+              {/* Filled when the page is one of those under it, as iOS does with More. */}
+              <button
+                type="button"
+                popoverTarget={menuId}
+                title={t("more")}
+                className={dockEntry(more.some((tab) => tab.active))}
+              >
+                <Icon name="more" className="size-6" />
+                <span className="sr-only">{t("more")}</span>
+              </button>
+            </li>
+          )}
+        </ul>
+      )}
       {more.length > 0 && (
         // Beside the dock, level with its bottom (globals.css), closed by a tap outside or Escape.
         <div ref={menu} id={menuId} popover="auto" className="dock-more rounded-3xl border border-line bg-surface p-2 text-fg shadow-lg">
@@ -179,4 +209,10 @@ function SideDock({ label, tabs }: { label: string; tabs: LinkTab[] }) {
       )}
     </nav>
   );
+}
+
+// Back alone in the column, for pages without tabs (Min konto).
+export function BackColumn() {
+  const t = useTranslations("shell");
+  return <SideDock label={t("myAccount")} tabs={[]} />;
 }

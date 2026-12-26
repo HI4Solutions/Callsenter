@@ -97,14 +97,28 @@ body {
   html[data-dock] body:has(.side-dock) {
     padding-right: var(--dock-width);
   }
+  /* The page scrolls inside <body>, not the window. On the phone the dock moved up with the page
+     when the window scrolled; a window that does not scroll gives iOS nothing to move it with.
+     The header stays at the top of <body> instead, and keepScroll (lib/dock.ts) brings back where
+     each page was scrolled to. */
+  html[data-dock]:has(.side-dock) {
+    height: 100%;
+    overflow: hidden;
+  }
+  html[data-dock] body:has(.side-dock) {
+    height: 100%;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    scroll-padding-top: 4.5rem;
+  }
   /* The list under "More" (a popover): beside the dock, level with its bottom (TabNav's pb). */
   .dock-more {
     position: fixed;
     inset: auto;
     right: calc(var(--dock-width) + 0.25rem);
-    bottom: max(20dvh, calc(env(safe-area-inset-bottom) + 0.75rem));
+    bottom: max(10dvh, calc(env(safe-area-inset-bottom) + 0.75rem));
     margin: 0;
-    max-height: calc(80dvh - 1rem);
+    max-height: calc(90dvh - 1rem);
     overflow-y: auto;
   }
 }
