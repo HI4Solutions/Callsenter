@@ -17,11 +17,12 @@ Personvernerklæringen, vilkårene og databehandleravtalen er sider på nettsted
 | [`/vilkar`](https://staging.veriqall.no/vilkar) | Vilkår for callsentre som bruker VeriQall (Hovedavtalen) | `apps/web/src/legal/content/<språk>/terms.ts` |
 | [`/databehandleravtale`](https://staging.veriqall.no/databehandleravtale) | Databehandleravtale etter GDPR artikkel 28, med vedlegg A (behandlingen), B (underdatabehandlere) og C (tekniske og organisatoriske tiltak). Er en del av vilkårene | `apps/web/src/legal/content/<språk>/dpa.ts` |
 
-Det interne dokumentet ligger her:
+De interne dokumentene ligger her:
 
 | Fil | Hva |
 |---|---|
 | [`behandlingsprotokoll.md`](behandlingsprotokoll.md) | Hi4 Solutions AS' protokoll over behandlingsaktiviteter (artikkel 30 nr. 1 som behandlingsansvarlig og nr. 2 som databehandler). Legges fram for Datatilsynet på forespørsel |
+| [`dpia.md`](dpia.md) | Personvernkonsekvensvurdering (artikkel 35) av plattformens del: risiko for kundene og selgerne og tiltakene i VeriQall. Grunnlaget for callsentrenes egen vurdering, som databehandleravtalen punkt 9.2 lover dem |
 
 De tidligere utkastene til personvernerklæring, databehandleravtale og oversikt over informasjonskapsler (3. oktober) er erstattet av sidene over og fjernet fra mappen, så det bare finnes én versjon. De ligger i git-historikken.
 
@@ -32,6 +33,21 @@ De tidligere utkastene til personvernerklæring, databehandleravtale og oversikt
 3. Selskapsopplysningene (organisasjonsnummer, adresse og e-post for personvern) står ett sted, i `apps/web/src/lib/company.ts`, og fylles inn der tekstene har `{{orgNumber}}`, `{{address}}` og `{{email}}`. Så lenge de mangler, viser sidene en plassholder som «[organisasjonsnummer]».
 4. Testene (`apps/web/src/legal/legal.test.ts`) krever at alle språk har samme oppbygning, de samme id-ene, lenkene og plassholderne som norsk, at lenkene peker til avsnitt som finnes, og at tittel og beskrivelse passer i søkeresultater.
 5. Vesentlige endringer i vilkårene og databehandleravtalen skal varsles callsentrene 30 dager i forveien (vilkårene punkt 16, databehandleravtalen punkt 17), og nye underdatabehandlere 30 dager i forveien (databehandleravtalen punkt 11).
+
+### Lagringstid og sletting
+
+Det som slettes automatisk, og hvor det skjer:
+
+| Hva | Når | Hvor |
+|---|---|---|
+| Opptak, transkripsjon, KI-kontroll, notater og KI-vurderinger av klager | Etter lagringstiden callsenteret har (3, 6, 9 eller 12 måneder), lydfiler uansett etter 400 dager | Workeren (`housekeeping` i `apps/api/src/calls/process.ts`) og regelen på lydbøtta (`infra/data.yml`) |
+| IP-adresse og nettleser i kontakthenvendelser | Etter 30 dager | Morgenkjøringen, `app.purge_personal_data()` (`packages/db/migrations/0041_retention.sql`) |
+| Korrespondanse med en e-postadresse (skjema og e-post begge veier) | 12 måneder etter siste melding | Samme |
+| Innkommende e-post i sin opprinnelige form | Etter 30 dager | Regelen på e-postbøtta (`infra/app.yml`) |
+| IP-adresse og nettleser i innloggingsloggen, og utløpte økter | Etter 12 måneder | Morgenkjøringen, `app.purge_personal_data()` |
+| Påbegynte innlogginger og passkey-utfordringer | Etter en time | Workeren, `app.purge_login_states()` |
+
+Revisjonsloggen kan bare skrives til, så det som skal slettes, må aldri havne der. Den tar ikke vare på det som ble sagt i samtalene (notater, tilleggsinformasjon, KI-vurderinger og lederens merknad på KI-kontrollen, `0028` og `0041`) eller det som ble skrevet i kontakthenvendelser og e-post (`0041`), bare hva som skjedde og hvem som gjorde det. Nye tabeller med slike opplysninger trenger en egen revisjonsfunksjon. Feiler slettingen, går alarmen `veriqall-<miljø>-retention` (`infra/README.md`, Overvåking).
 
 ### Søkemotorer
 
@@ -47,12 +63,8 @@ Sidene er åpne for alle, også utloggede. I produksjon (`https://veriqall.no`, 
 
 1. **Juridisk gjennomgang.** Ingen av tekstene er gjennomgått av jurist. Rettsgrunnlagene, ansvarsfordelingen, ansvarsbegrensningen (vilkårene punkt 13 og databehandleravtalen punkt 15), revisjon, oppsigelse og verneting må vurderes. Fjern `draft: true` i `documents.ts` når de er godkjent.
 2. **Selskapsopplysninger:** organisasjonsnummer, forretningsadresse og e-post for personvernhenvendelser må fylles inn i `apps/web/src/lib/company.ts`. Et personvernombud er trolig ikke pålagt for Hi4 Solutions AS, men vurderingen bør dokumenteres (artikkel 37).
-3. **Det tekstene lover som ikke er bygget ennå** (kommer i neste PR):
-   - opprydding i kontakthenvendelser: IP-adresse og nettleser slettes etter 30 dager, og tråden 12 måneder etter siste melding;
-   - opprydding i innloggingsloggen: IP-adresse og nettleser slettes etter 12 måneder;
-   - elektronisk aksept av vilkårene og databehandleravtalen per callsenter, med hvem som godtok og hvilken versjon;
-   - en personvernkonsekvensvurdering (DPIA) for plattformen, som databehandleravtalen punkt 9 lover.
-4. **Eksport og sletting** ved avtaleslutt (databehandleravtalen punkt 13 og vilkårene punkt 15: eksport innen 30 dager, sletting innen 90 dager) og sletting av én samtale på forespørsel før lagringstiden er ute, gjøres i dag av Hi4 for hånd og er ikke bygget som funksjoner.
+3. **Elektronisk aksept** av vilkårene og databehandleravtalen per callsenter, med hvem som godtok og hvilken versjon, er ikke bygget ennå (kommer i neste PR). Vilkårene punkt 1.3 sier at avtalen også inngås når Kunden tar VeriQall i bruk etter å ha fått dem.
+4. **Eksport og sletting** ved avtaleslutt (databehandleravtalen punkt 13 og vilkårene punkt 15: eksport innen 30 dager, sletting innen 90 dager) og sletting av én samtale på forespørsel før lagringstiden er ute, gjøres i dag av Hi4 for hånd og er ikke bygget som funksjoner. Revisjonsloggen beholder kunde- og salgsopplysninger slik de var ved hver endring, også etter at kunden er slettet; om sletting av en kunde også skal fjerne dem der, må vurderes (artikkel 17).
 5. **Avtaler med underdatabehandlerne må samles inn og gjennomgås:**
    - **AWS** (Amazon Web Services EMEA SARL): AWS GDPR Data Processing Addendum, som er en del av AWS Service Terms. Regionen er `eu-north-1` (Stockholm). Bedrock bruker EU-inferensprofiler (`eu.anthropic.*`), som kan behandle i andre EU-regioner enn Stockholm; det står i teksten.
    - **Soniox** (transkripsjon): hvilken juridisk enhet som er avtalepart, hvor den er etablert, databehandleravtale, om EU-endepunktet garanterer behandling bare i EU/EØS, og at data ikke brukes til trening. Hvis selskapet er etablert utenfor EU/EØS, trengs et overføringsgrunnlag (GDPR kapittel V) selv om serverne står i EU. Ikke verifisert.

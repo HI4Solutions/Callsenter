@@ -201,7 +201,7 @@ Logoen kan genereres på nytt med `tools/brand/`: last ned fonten til `tools/bra
 - **Logo:** venter på Nadeems godkjenning.
 - **Repo:** døpe om til `veriqall`, og gjøre det privat før ekte nøkler eller kundedata.
 
-Personvernerklæringen, vilkårene og databehandleravtalen er publisert som sider på nettstedet, på alle fem språk (`/personvern`, `/vilkar` og `/databehandleravtale`, 26. desember). Tekstene ligger i `apps/web/src/legal/content/`, med norsk som kilde, og behandlingsprotokollen ligger internt i `docs/gdpr/`. De er merket som utkast og ikke juridisk gjennomgått; `docs/gdpr/README.md` forklarer hvordan de endres og lister det som gjenstår.
+Personvernerklæringen, vilkårene og databehandleravtalen er publisert som sider på nettstedet, på alle fem språk (`/personvern`, `/vilkar` og `/databehandleravtale`, 26. desember). Tekstene ligger i `apps/web/src/legal/content/`, med norsk som kilde, og behandlingsprotokollen og personvernkonsekvensvurderingen (DPIA) for plattformen ligger internt i `docs/gdpr/`. De er merket som utkast og ikke juridisk gjennomgått; `docs/gdpr/README.md` forklarer hvordan de endres, hva som slettes automatisk og når, og lister det som gjenstår. Lagringstidene personvernerklæringen lover for kontakthenvendelser og innloggingsdata, gjennomføres av morgenkjøringen (`0041_retention.sql`), og revisjonsloggen tar ikke vare på det som ble sagt i samtalene eller skrevet i henvendelsene.
 
 ## 9. Beslutninger og kostnader
 

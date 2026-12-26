@@ -1,6 +1,6 @@
 # Protokoll over behandlingsaktiviteter: Hi4 Solutions AS
 
-> **Utkast, må gjennomgås av jurist før bruk.** Internt dokument etter GDPR artikkel 30. Sist oppdatert [dato]. Beskriver VeriQall slik den er bygget per 3. oktober 2026.
+> **Utkast, må gjennomgås av jurist før bruk.** Internt dokument etter GDPR artikkel 30. Sist oppdatert 26. desember 2026. Beskriver VeriQall slik den er bygget per 26. desember 2026.
 
 **Behandlingsansvarlig / databehandler:** Hi4 Solutions AS, organisasjonsnummer [organisasjonsnummer], [adresse].
 **Kontaktperson:** Nadeem [etternavn], [e-postadresse], [telefon].
@@ -18,7 +18,7 @@
 | Rettsgrunnlag | Artikkel 6 nr. 1 bokstav f (berettiget interesse i å svare på henvendelser). IP-adresse: bokstav f (vern mot misbruk, høyst 10 innsendinger i timen per adresse) |
 | Mottakere | Hi4s administratorer (superadmin). E-post til dem via Amazon SES når e-post er satt opp |
 | Overføring til tredjeland | Nei. Lagret i AWS `eu-north-1` |
-| Lagringstid | IP-adresse og nettleser slettes etter 30 dager, og tråden 12 måneder etter siste melding (personvernerklæringen punkt 2.1). Innkommende e-post ligger i tillegg 30 dager i e-postbøtta. [Den automatiske slettingen bygges i neste PR] |
+| Lagringstid | IP-adresse og nettleser slettes etter 30 dager, og tråden 12 måneder etter siste melding (personvernerklæringen punkt 2.1). Innkommende e-post ligger i tillegg 30 dager i e-postbøtta. Slettes av morgenkjøringen (`app.purge_personal_data()`, `0041_retention.sql`). Revisjonsloggen tar ikke vare på det som ble skrevet, bare hva som skjedde og hvem som gjorde det |
 | Sikkerhetstiltak | Se databehandleravtalen vedlegg C. Henvendelsene kan bare leses av superadmin i en BankID- eller passkey-økt, og lesing og behandling logges |
 | System | Tabellen `contact_requests`, `POST /contact`, Superadmin → Meldinger → Henvendelser |
 
@@ -60,7 +60,7 @@
 | Rettsgrunnlag | Artikkel 6 nr. 1 bokstav f (berettiget interesse i sikkerhet) og artikkel 32 |
 | Mottakere | AWS (CloudWatch, CloudTrail). Alarmer på e-post til Hi4s driftsansvarlige |
 | Overføring til tredjeland | Nei |
-| Lagringstid | Databaselogg, CloudTrail og API- og applikasjonslogger 365 dager. IP-adresse og nettleser i innloggingshendelsene slettes etter 12 måneder [bygges i neste PR]. Data fra påbegynte innlogginger slettes etter en time. Databasens sikkerhetskopier 7 dager |
+| Lagringstid | Databaselogg, CloudTrail og API- og applikasjonslogger 365 dager. IP-adresse og nettleser i innloggingshendelsene slettes etter 12 måneder, og økter 12 måneder etter at de utløp (morgenkjøringen, `0041_retention.sql`). Data fra påbegynte innlogginger slettes etter en time. Databasens sikkerhetskopier 7 dager |
 | Sikkerhetstiltak | Loggene er kryptert med miljøets KMS-nøkkel. CloudTrail-bøtta er låst i 365 dager og kan ikke endres |
 | System | `login_events`, `blocked_ips` (`0005_security.sql`), CloudWatch Logs, CloudTrail |
 
@@ -102,7 +102,7 @@ Hi4 behandler personopplysninger på vegne av hvert callsenter som bruker VeriQa
 | Kundens bekreftelse (tilleggsmodul Salgsverifisering) | Bekreftelseslenke (bare hash lagres), dokumentet kunden så med SHA-256, metode, navn fra BankID eller Vipps, verifisert mobilnummer (Vipps), hash av innloggings-ID, sikkerhetsnivå, tidspunkt, IP-adresse, nettleser. En avgjort bekreftelse kan aldri endres | Idura (BankID), Vipps MobilePay, AWS | Som kunderegisteret |
 | Dokumentasjon per salg og klagesaker | Sammenstilling av salg, aksept, samtaler, transkripsjon, KI-kontroll og historikk. Klage med kanal, dato, beskrivelse, saksbehandler, status, utfall, notater | AWS | Som kunderegisteret |
 | Brukeradministrasjon | Ansattes navn, mobilnummer, e-post, status, team, rolle, rettigheter, invitasjoner | AWS, SES (invitasjons-e-post) | Så lenge personen har tilgang, deretter som dokumentasjon til avtalen opphører |
-| Innlogging og økter for callsenterets brukere | Innloggingsidentiteter (Vipps/BankID `sub`), passkeys, økter og innloggingshendelser med IP-adresse og nettleser | Idura, Vipps MobilePay, AWS | Økter til utløp; innloggingshendelser [må fastsettes] |
+| Innlogging og økter for callsenterets brukere | Innloggingsidentiteter (Vipps/BankID `sub`), passkeys, økter og innloggingshendelser med IP-adresse og nettleser | Idura, Vipps MobilePay, AWS | Økter slettes 12 måneder etter at de utløp; IP-adresse og nettleser i innloggingshendelsene etter 12 måneder |
 | Dashboard og coaching | Tall per selger, team og callsenter (samtaler, salg, bekreftelser, flagg, utvikling, sammenligning med teamets snitt), tilbakemeldinger fra leder, lest-status | AWS | Tallene beregnes fra samtaler og salg. Tilbakemeldinger beholdes til avtalen opphører |
 | Revisjonslogg og tilgangslogg | Hvem som har gjort hvilke endringer, og hvem som har åpnet, spilt av eller søkt i opptak og transkripsjoner, med tidspunkt | AWS | Append-only, beholdes til avtalen opphører |
 | Fakturaer til callsenteret vist i Administrasjon | Fakturaer, forfall, betaling | AWS | Som 1.3 |
@@ -123,3 +123,4 @@ Protokollen oppdateres når en behandling, en underdatabehandler, en lagringstid
 | Dato | Endring | Av |
 |---|---|---|
 | 3. oktober 2026 | Første utkast | [navn] |
+| 26. desember 2026 | Oppdatert mot de publiserte tekstene (`/personvern`, `/vilkar`, `/databehandleravtale`), og lagringstidene for kontakthenvendelser og innloggingsdata gjennomføres av morgenkjøringen | [navn] |

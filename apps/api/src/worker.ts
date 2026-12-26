@@ -4,8 +4,9 @@
 // {reportId} it writes a note asked for in the studio (docs/plan.md, section 18), with
 // {complaintAiId} an assessment of a complaint or a draft reply (section 14), and with
 // {callId, piece} it transcribes one piece of a call that is still being recorded. Every
-// morning ({task: "daily"}, EventBridge) it also runs invoicing (docs/plan.md, section 16), and
-// SES starts it with each e-mail received for the inbound address (src/inbound.ts).
+// morning ({task: "daily"}, EventBridge) it also runs invoicing (docs/plan.md, section 16) and
+// deletes personal data past its retention (docs/gdpr), and SES starts it with each e-mail
+// received for the inbound address (src/inbound.ts).
 import type pg from "pg";
 import { deliverInvoice } from "./admin/billing.ts";
 import { updateUsdNok } from "./exchange.ts";
@@ -57,6 +58,14 @@ export async function billingDaily(db: pg.Pool) {
   return { sent: sent.length, emailed };
 }
 
+// The IP address and browser of contact requests after 30 days, a correspondence 12 months after
+// its last message, and the IP address and browser in the login log after 12 months, as the
+// privacy policy says (packages/db/migrations/0041_retention.sql).
+export async function purgePersonalData(db: pg.Pool) {
+  const { rows } = await db.query<{ result: Record<string, number> }>("select app.purge_personal_data() as result");
+  return rows[0]?.result ?? {};
+}
+
 export async function handler(
   event: { callId?: unknown; reportId?: unknown; complaintAiId?: unknown; piece?: unknown; task?: unknown },
   context?: { getRemainingTimeInMillis(): number },
@@ -82,6 +91,10 @@ export async function handler(
     await updateUsdNok(d.db).then(
       (r) => console.log("usd-nok", JSON.stringify(r)),
       (error: unknown) => console.error("exchange rate failed", error),
+    );
+    await purgePersonalData(d.db).then(
+      (r) => console.log("retention", JSON.stringify(r)),
+      (error: unknown) => console.error("retention failed", error),
     );
   }
   if (typeof event.callId === "string" && /^[0-9a-f-]{36}$/.test(event.callId)) await processCall(d, event.callId);
