@@ -1,0 +1,22 @@
+{
+  "links": {
+    "label": "Juridisk",
+    "privacy": "Privatliv",
+    "terms": "Vilkår",
+    "dpa": "Databehandleraftale"
+  },
+  "updated": "Sidst ændret {date}",
+  "draft": {
+    "title": "Udkast",
+    "body": "Teksten er endnu ikke gennemgået af en jurist og kan blive ændret, før VeriQall lanceres."
+  },
+  "translation": "Dette er en oversættelse. Ved uoverensstemmelse mellem sprogversionerne gælder den norske.",
+  "contents": "Indhold",
+  "related": "Læs også",
+  "print": "Udskriv eller gem som PDF",
+  "missing": {
+    "orgNumber": "[organisationsnummer]",
+    "address": "[adresse]",
+    "email": "[e-mailadresse]"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "links": {
+    "label": "Legal",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "dpa": "Data processing agreement"
+  },
+  "updated": "Last updated {date}",
+  "draft": {
+    "title": "Draft",
+    "body": "This text has not yet been reviewed by a lawyer and may change before VeriQall launches."
+  },
+  "translation": "This is a translation. If the language versions differ, the Norwegian version prevails.",
+  "contents": "Contents",
+  "related": "See also",
+  "print": "Print or save as PDF",
+  "missing": {
+    "orgNumber": "[organisation number]",
+    "address": "[address]",
+    "email": "[email address]"
+  }
+}

@@ -139,7 +139,8 @@
     "sending": "Wird gesendet …",
     "sent": "Vielen Dank für Ihre Nachricht. Wir melden uns so bald wie möglich.",
     "failed": "Die Nachricht wurde nicht gesendet. Versuchen Sie es gleich noch einmal.",
-    "bubble": "Kontakt aufnehmen"
+    "bubble": "Kontakt aufnehmen",
+    "privacy": "Wir verwenden Ihre Angaben nur, um Ihnen zu antworten. Mehr dazu in unserer <link>Datenschutzerklärung</link>."
   },
   "cta": {
     "afterHow": "Sehen Sie, wie es mit Ihren eigenen Produkten und Gesprächen funktioniert.",

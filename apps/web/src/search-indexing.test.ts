@@ -1,3 +1,5 @@
+import { modifyRouteRegex } from "next/dist/lib/redirect-status";
+import { getPathMatch } from "next/dist/shared/lib/router/utils/path-match";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { PRODUCTION_SITE_URL, searchIndexing } from "@/lib/site";
 
@@ -15,8 +17,16 @@ async function site(env: { NEXT_PUBLIC_SITE_URL?: string; NEXT_PUBLIC_LANDING_PU
   ]);
   const rules = await config.headers!();
   const noindex = rules.find((rule) => rule.headers.some((header) => header.key === "X-Robots-Tag"))?.source;
-  return { robots: robots(), sitemap: sitemap(), noindex };
+  // Matched the way Next matches header rules (buildCustomRoute in next/dist/server/lib/router-utils/filesystem.js).
+  const match = noindex
+    ? getPathMatch(noindex, { strict: true, removeUnnamedParams: true, regexModifier: (regex) => modifyRouteRegex(regex) })
+    : () => false;
+  const hidden = (path: string) => match(path) !== false;
+  return { robots: robots(), sitemap: sitemap(), noindex, hidden };
 }
+
+const PUBLIC = ["/", "/personvern", "/vilkar", "/databehandleravtale"];
+const BEHIND_LOGIN = ["/admin", "/admin/okonomi", "/logg-inn", "/bekreft/abc", "/personvern/x", "/vilkarx", "/landingsside"];
 
 afterEach(() => {
   vi.unstubAllEnvs();
@@ -46,8 +56,9 @@ describe("search engines", () => {
     expect(staging.robots.rules).toEqual({ userAgent: "*", disallow: "/" });
     expect(staging.robots.sitemap).toBeUndefined();
     expect(staging.sitemap).toEqual([]);
-    // X-Robots-Tag on every page, the front page included.
+    // X-Robots-Tag on every page, the front page and the legal documents included.
     expect(staging.noindex).toBe("/:path*");
+    for (const path of [...PUBLIC, ...BEHIND_LOGIN]) expect(staging.hidden(path), path).toBe(true);
   });
 
   it("stay out of production until the landing page is published", async () => {
@@ -57,11 +68,17 @@ describe("search engines", () => {
     expect(production.noindex).toBe("/:path*");
   });
 
-  it("may index the published front page in production, and nothing behind login", async () => {
+  it("may index the published front page and the legal documents in production, and nothing behind login", async () => {
     const production = await site({ NEXT_PUBLIC_SITE_URL: "https://veriqall.no/", NEXT_PUBLIC_LANDING_PUBLISHED: "1" });
     expect(production.robots.sitemap).toBe("https://veriqall.no/sitemap.xml");
-    expect(production.sitemap.map((entry) => entry.url)).toEqual(["https://veriqall.no/"]);
-    // X-Robots-Tag on every page but the front page.
-    expect(production.noindex).toBe("/:path+");
+    expect(production.sitemap.map((entry) => entry.url)).toEqual([
+      "https://veriqall.no/",
+      "https://veriqall.no/personvern",
+      "https://veriqall.no/vilkar",
+      "https://veriqall.no/databehandleravtale",
+    ]);
+    // X-Robots-Tag on every page but the front page and the legal documents.
+    for (const path of PUBLIC) expect(production.hidden(path), path).toBe(false);
+    for (const path of BEHIND_LOGIN) expect(production.hidden(path), path).toBe(true);
   });
 });

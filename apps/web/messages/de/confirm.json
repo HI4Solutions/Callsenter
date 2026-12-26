@@ -74,5 +74,6 @@
       "title": "Etwas ist schiefgelaufen",
       "text": "Es wurde nichts angenommen. Öffnen Sie den Link erneut und versuchen Sie es gleich noch einmal."
     }
-  }
+  },
+  "privacy": "Verantwortlich für Ihre Daten ist {company}. VeriQall verarbeitet sie im Auftrag von {company}. <link>Datenschutz</link>"
 }

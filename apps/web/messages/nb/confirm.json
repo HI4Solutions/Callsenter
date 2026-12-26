@@ -50,5 +50,6 @@
     "ikke_satt_opp": { "title": "Denne metoden er ikke tilgjengelig", "text": "Prøv en annen måte å identifisere deg på." },
     "ukjent": { "title": "Lenken er ugyldig", "text": "Sjekk at du har brukt hele lenken fra selgeren." },
     "feil": { "title": "Noe gikk galt", "text": "Ingenting er godtatt. Åpne lenken på nytt og prøv igjen om litt." }
-  }
+  },
+  "privacy": "{company} er ansvarlig for opplysningene om deg, og VeriQall behandler dem på vegne av {company}. <link>Personvern</link>"
 }

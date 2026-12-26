@@ -74,5 +74,6 @@
       "title": "Something went wrong",
       "text": "Nothing has been accepted. Open the link again and try again shortly."
     }
-  }
+  },
+  "privacy": "{company} is responsible for your personal data, and VeriQall processes it on behalf of {company}. <link>Privacy</link>"
 }

@@ -1,9 +1,11 @@
 "use client";
 
+import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { Arrow } from "@/components/landing/demo-link";
 import { API_URL } from "@/lib/auth";
+import { LEGAL_PATHS } from "@/lib/site";
 
 // A clear focus: the border and outline in the brand colour, with a soft glow around the field.
 const inputClass =
@@ -82,15 +84,25 @@ export function ContactForm() {
           {state.message}
         </p>
       )}
-      <div>
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
         <button
           type="submit"
           disabled={state.status === "sending"}
-          className="cta-glow inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-brand px-5 font-semibold text-on-brand disabled:opacity-60"
+          className="cta-glow inline-flex min-h-11 flex-none items-center justify-center gap-2 rounded-lg bg-brand px-5 font-semibold text-on-brand disabled:opacity-60"
         >
           {state.status === "sending" ? t("sending") : t("send")}
           {state.status !== "sending" && <Arrow />}
         </button>
+        {/* What the form is used for (Article 13), next to the button that sends it. */}
+        <p className="text-sm text-muted">
+          {t.rich("privacy", {
+            link: (chunks) => (
+              <Link href={`${LEGAL_PATHS.privacy}#besokende`} className="font-semibold text-fg underline underline-offset-2">
+                {chunks}
+              </Link>
+            ),
+          })}
+        </p>
       </div>
     </form>
   );

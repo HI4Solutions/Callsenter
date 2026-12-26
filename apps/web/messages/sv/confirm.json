@@ -74,5 +74,6 @@
       "title": "Något gick fel",
       "text": "Ingenting har godkänts. Öppna länken igen och försök om en stund."
     }
-  }
+  },
+  "privacy": "{company} ansvarar för uppgifterna om dig, och VeriQall behandlar dem på uppdrag av {company}. <link>Integritet</link>"
 }

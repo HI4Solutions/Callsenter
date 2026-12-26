@@ -139,7 +139,8 @@
     "sending": "Skickar …",
     "sent": "Tack för ditt meddelande. Vi hör av oss så snart vi kan.",
     "failed": "Meddelandet skickades inte. Försök igen om en stund.",
-    "bubble": "Kontakta oss"
+    "bubble": "Kontakta oss",
+    "privacy": "Vi använder bara uppgifterna för att svara dig. Läs mer i vår <link>integritetspolicy</link>."
   },
   "cta": {
     "afterHow": "Se hur det fungerar med era egna produkter och samtal.",
