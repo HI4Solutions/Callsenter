@@ -1,26 +1,32 @@
-// iPhone Duo, outer display (the phone closed): iOS puts the Dynamic Island, the status bar and
-// apps' tab bars in a column on the right-hand side, the way the Home Screen has its dock there
-// (Apple's HIG, "Designing for iPhone Duo"). In the installed app (Home Screen), the portals'
-// tabs do the same: TabNav shows them as a dock in that column instead of the row at the top.
+// iPhone Duo: on the outer display (the phone closed), and on the inner one in landscape, iOS puts
+// the Dynamic Island, the status bar and apps' tab bars in a column on the right-hand side, with
+// the tab bar lowest, the way the Home Screen has its dock there (Apple's HIG, "Designing for
+// iPhone Duo"). In the installed app (Home Screen), the portals' tabs do the same: TabNav shows
+// them as a dock in that column instead of the row at the top.
 //
-// There is no web API for the outer display, so this is decided from the window itself, never
-// from the device name: an installed app, in portrait, with room for a compact page next to the
-// column, and either a side inset that iOS reports on the right only (the system's column is in
-// the page, with viewport-fit=cover) or a window that is wider and shorter than an ordinary
-// iPhone's. In Safari the column holds Safari's own controls, so the tabs stay at the top there.
+// There is no web API for the column, so this is decided from the window itself, never from the
+// device name: an installed app with room for a page next to the column, and a safe area inset
+// that iOS reports on the right only (the system's column is in the page, with viewport-fit=cover).
+// In portrait, a window that is wider and shorter than an ordinary iPhone's also counts, in case
+// iOS reports no inset for it. In Safari the column holds Safari's own controls, so the tabs stay
+// at the top there, as they do on the inner display in portrait and on every other device.
 
-// The column: iOS's own on the outer display is 84 points wide (466 points of display, 382 left
-// for the page in Safari). A wider right inset widens the dock to match.
+// The column: iOS's own is 84 points wide (466 points of outer display, 382 left for the page in
+// Safari). A wider right inset widens the dock to match.
 export const DOCK_WIDTH = 84;
-// The page beside the dock: an ordinary phone page, never a tablet layout squeezed in.
+// The page beside the dock: at least an ordinary phone page. In portrait at most one too, so a
+// tablet-sized window never counts as the outer display.
 export const DOCK_MIN_CONTENT = 320;
 export const DOCK_MAX_CONTENT = 560;
 // Width to height. Ordinary iPhones are under 0.6 (iPhone SE 0.58, the others about 0.5); the
 // outer display is about 0.69.
 export const DOCK_MIN_ASPECT = 0.66;
-// A right inset at least this much larger than the left one is a column, not a notch: iPhones in
-// landscape have the same inset on both sides.
-const COLUMN_INSET = 40;
+// A right inset is the column when it is at least this wide (a camera cut-out or Android's
+// navigation bar is narrower) ...
+const COLUMN_MIN = 60;
+// ... and wider than the left one by this much: iPhones in landscape have the same inset on both
+// sides.
+const COLUMN_SKEW = 24;
 
 export interface DockWindow {
   standalone: boolean;
@@ -30,15 +36,42 @@ export interface DockWindow {
 }
 
 export function wantsDock({ standalone, width, height, insets }: DockWindow): boolean {
-  if (!standalone || height <= width) return false;
+  if (!standalone) return false;
+  const column = insets.right >= COLUMN_MIN && insets.right - insets.left >= COLUMN_SKEW;
   const content = width - insets.left - Math.max(DOCK_WIDTH, insets.right);
-  if (content < DOCK_MIN_CONTENT || content > DOCK_MAX_CONTENT) return false;
-  return insets.right - insets.left >= COLUMN_INSET || width / height >= DOCK_MIN_ASPECT;
+  if (content < DOCK_MIN_CONTENT) return false;
+  // Landscape: the inner display, or the outer one turned, wherever iOS reports the column.
+  if (width >= height) return column;
+  // Portrait: only the outer display; the inner one keeps its bars at the top.
+  if (content > DOCK_MAX_CONTENT) return false;
+  return column || width / height >= DOCK_MIN_ASPECT;
 }
 
 // Runs inline in <head> before first paint, and again when the window's width changes (rotating,
 // folding and unfolding), and sets data-dock on <html>; globals.css does the rest. A change of
 // height alone is the keyboard or the toolbar, and must not move the tabs while someone types.
-// Kept as a dependency-free string that mirrors wantsDock (dock.test.ts runs both). The safe
-// area insets are read from a probe element, as only CSS can see env().
-export const dockInitScript = `(function(){var w=window,d=document,r=d.documentElement,l=-1;function n(v){v=parseFloat(v);return v>0?v:0}function u(){try{if(w.innerWidth===l)return;l=w.innerWidth;var s=w.navigator.standalone===true||w.matchMedia("(display-mode: standalone)").matches,o=false;if(s){var p=d.createElement("div");p.style.cssText="position:fixed;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)";r.appendChild(p);var c=w.getComputedStyle(p),R=n(c.paddingRight),L=n(c.paddingLeft);r.removeChild(p);var W=w.innerWidth,H=w.innerHeight,x=W-L-Math.max(${DOCK_WIDTH},R);o=H>W&&x>=${DOCK_MIN_CONTENT}&&x<=${DOCK_MAX_CONTENT}&&(R-L>=${COLUMN_INSET}||W/H>=${DOCK_MIN_ASPECT})}if(o)r.setAttribute("data-dock","");else r.removeAttribute("data-dock")}catch(e){}}u();w.addEventListener("resize",u)})()`;
+// After a change it looks once more a moment later, in case iOS reports the new insets after the
+// resize. Kept as a dependency-free string that mirrors wantsDock (dock.test.ts runs both). The
+// safe area insets are read from a probe element, as only CSS can see env().
+export const dockInitScript = `(function(){var w=window,d=document,r=d.documentElement,l=-1,t;function n(v){v=parseFloat(v);return v>0?v:0}function c(){try{var s=w.navigator.standalone===true||w.matchMedia("(display-mode: standalone)").matches,o=false;if(s){var p=d.createElement("div");p.style.cssText="position:fixed;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)";r.appendChild(p);var k=w.getComputedStyle(p),R=n(k.paddingRight),L=n(k.paddingLeft);r.removeChild(p);var W=w.innerWidth,H=w.innerHeight,x=W-L-Math.max(${DOCK_WIDTH},R),m=R>=${COLUMN_MIN}&&R-L>=${COLUMN_SKEW};o=x>=${DOCK_MIN_CONTENT}&&(W>=H?m:x<=${DOCK_MAX_CONTENT}&&(m||W/H>=${DOCK_MIN_ASPECT}))}if(o)r.setAttribute("data-dock","");else r.removeAttribute("data-dock")}catch(e){}}function u(){if(w.innerWidth===l)return;l=w.innerWidth;c();try{w.clearTimeout(t);t=w.setTimeout(c,400)}catch(e){}}u();w.addEventListener("resize",u)})()`;
+
+// The dock itself (TabNav). As in iOS's tab bars, at most five entries: with more tabs, the first
+// four and "More" for the rest. A short column holds fewer, down to "More" alone, the way iOS
+// collapses its tab bar into a single control there. The sizes match the classes in TabNav.
+export const DOCK_MAX_ENTRIES = 5;
+const DOCK_ITEM = 48; // size-12
+const DOCK_GAP = 8; // gap-2
+const DOCK_CHROME = 18; // p-2 and the border, top and bottom
+
+// How many entries fit in the dock's free height (its box in the column, without the padding).
+export function dockCapacity(height: number): number {
+  const fits = Math.floor((height - DOCK_CHROME + DOCK_GAP) / (DOCK_ITEM + DOCK_GAP));
+  return Math.min(DOCK_MAX_ENTRIES, Math.max(1, fits));
+}
+
+// The tabs in the dock, and those under "More" (none when all fit).
+export function splitDock<T>(tabs: readonly T[], capacity: number): { shown: T[]; more: T[] } {
+  if (tabs.length <= capacity) return { shown: [...tabs], more: [] };
+  const keep = Math.max(0, capacity - 1);
+  return { shown: tabs.slice(0, keep), more: tabs.slice(keep) };
+}

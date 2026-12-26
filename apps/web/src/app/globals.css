@@ -77,9 +77,9 @@ body {
   padding-right: env(safe-area-inset-right);
 }
 
-/* iPhone Duo, outer display, in the installed app: the portal's tabs become a dock in the side
-   column, where iOS has its own (lib/dock.ts sets data-dock; TabNav renders both). The page
-   keeps the width it has in Safari next to it. */
+/* iPhone Duo, in the installed app (the outer display, and the inner one in landscape): the
+   portal's tabs become a dock in the side column, where iOS has its own (lib/dock.ts sets
+   data-dock; TabNav renders both). The page keeps the width it has in Safari next to it. */
 :root {
   /* The column's width (DOCK_WIDTH in lib/dock.ts), or the right inset where iOS reports more. */
   --dock-width: max(84px, env(safe-area-inset-right));
@@ -96,6 +96,16 @@ body {
   }
   html[data-dock] body:has(.side-dock) {
     padding-right: var(--dock-width);
+  }
+  /* The list under "More" (a popover): beside the dock, level with its bottom (TabNav's pb). */
+  .dock-more {
+    position: fixed;
+    inset: auto;
+    right: calc(var(--dock-width) + 0.25rem);
+    bottom: max(20dvh, calc(env(safe-area-inset-bottom) + 0.75rem));
+    margin: 0;
+    max-height: calc(80dvh - 1rem);
+    overflow-y: auto;
   }
 }
 
