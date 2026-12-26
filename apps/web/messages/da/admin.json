@@ -165,7 +165,10 @@
     "trialHint": "Lad feltet stå tomt for en almindelig kunde.",
     "modules": "Moduler",
     "creating": "Opretter …",
-    "create": "Opret callcenter"
+    "create": "Opret callcenter",
+    "agreementsAccepted": "aftalerne accepteret {date}",
+    "agreementsOutdated": "ældre aftaler accepteret {date}",
+    "agreementsMissing": "aftalerne ikke accepteret"
   },
   "organization": {
     "created": "Oprettet {date}",
@@ -204,7 +207,15 @@
     "copyLink": "Kopiér link",
     "invitations": "Invitationer",
     "invitationMade": "Oprettet {date}",
-    "revoke": "Træk tilbage"
+    "revoke": "Træk tilbage",
+    "agreements": {
+      "title": "Aftaler",
+      "versions": "Gældende versioner: vilkår {terms}, databehandleraftale {dpa}.",
+      "none": "Callcentret har ikke accepteret vilkårene og databehandleraftalen endnu. Callcentrets administrator accepterer dem under Administration → Aftaler.",
+      "itemVersions": "Vilkår {terms} · databehandleraftale {dpa}",
+      "itemBy": "{date} med {method}",
+      "current": "gældende"
+    }
   },
   "users": {
     "title": "Brugere",

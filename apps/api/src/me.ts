@@ -1,6 +1,6 @@
 // GET /me: who is signed in, which call centres they belong to, and what they may do in the
 // active one. Runs as app_user under RLS, with the session's user, call centre and strength.
-import { isLocale, type Locale } from "@veriqall/shared";
+import { AGREEMENT_VERSIONS, isLocale, type Locale } from "@veriqall/shared";
 import type pg from "pg";
 import type { Session } from "./auth/session.ts";
 
@@ -23,6 +23,9 @@ export interface Me {
   contentLocaleLocked: boolean;
   // The languages the call centre's calls are in (Soniox codes), the studio's default.
   transcriptionLanguages: string[];
+  // The user can accept the terms and the data processing agreement for the call centre, and it
+  // has not accepted the versions in force (Administrasjon → Avtaler).
+  agreementsPending: boolean;
 }
 
 export async function withSession<T>(appDb: pg.Pool, session: Session, fn: (db: pg.PoolClient) => Promise<T>): Promise<T> {
@@ -71,6 +74,10 @@ export function loadMe(appDb: pg.Pool, session: Session): Promise<Me> {
       `select default_locale, content_locale, content_locale_locked, transcription_languages
        from organizations where id = app.current_org_id()`,
     );
+    const agreements = await db.query<{ pending: boolean }>("select app.agreements_pending($1, $2) as pending", [
+      AGREEMENT_VERSIONS.terms,
+      AGREEMENT_VERSIONS.dpa,
+    ]);
     return {
       user: { id: session.userId, name: user.rows[0]?.full_name ?? "" },
       provider: session.provider,
@@ -85,6 +92,7 @@ export function loadMe(appDb: pg.Pool, session: Session): Promise<Me> {
       contentLocale: localeOrNull(languages.rows[0]?.content_locale),
       contentLocaleLocked: languages.rows[0]?.content_locale_locked ?? false,
       transcriptionLanguages: languages.rows[0]?.transcription_languages ?? [],
+      agreementsPending: agreements.rows[0]?.pending === true,
     };
   });
 }

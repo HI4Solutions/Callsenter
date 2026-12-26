@@ -185,7 +185,8 @@
     "users_manage": "Benutzer und Teams",
     "roles_manage": "Rollen und Berechtigungen",
     "audit_read": "Prüf- und Zugriffsprotokoll",
-    "billing_read": "Rechnungen"
+    "billing_read": "Rechnungen",
+    "agreements_manage": "Verträge mit Hi4 Solutions und Aufbewahrungsdauer"
   },
   "permissionGroups": {
     "calls": "Gespräche",

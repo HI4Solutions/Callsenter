@@ -42,13 +42,13 @@
 |---|---|
 | Formål | Avtaleinngåelse, fakturering, betalingsoppfølging, regnskap og oppfølging av kundeforholdet |
 | Kategorier av registrerte | Kontaktpersoner og administratorer hos callsentrene |
-| Kategorier av opplysninger | Firmanavn, organisasjonsnummer, kundenummer, fakturaadresse, faktura-e-post, kontaktpersoners navn, telefon og e-post, avtalte pakker og moduler, prøveperiode og suspensjon, forbruk (samtaler, lydminutter, KI-tokens, innlogginger og kostnad per callsenter), fakturaer, betalinger, kreditnotaer, utsendingslogg for faktura-e-post, meldingstråder mellom callsenterets administrator og Hi4 |
+| Kategorier av opplysninger | Firmanavn, organisasjonsnummer, kundenummer, fakturaadresse, faktura-e-post, kontaktpersoners navn, telefon og e-post, avtalte pakker og moduler, prøveperiode og suspensjon, forbruk (samtaler, lydminutter, KI-tokens, innlogginger og kostnad per callsenter), fakturaer, betalinger, kreditnotaer, utsendingslogg for faktura-e-post, meldingstråder mellom callsenterets administrator og Hi4, aksept av vilkårene og databehandleravtalen (hvem som godtok, navnet og callsenterets navn og organisasjonsnummer slik de var, versjonene, innloggingsmåten, språket og tidspunktet) |
 | Rettsgrunnlag | Artikkel 6 nr. 1 bokstav b (avtalen med callsenteret) og c (bokføringsloven) |
 | Mottakere | AWS (drift og e-post via SES). [Regnskapsfører, bank, betalingsleverandør når det er avtalt; Stripe er ikke tatt i bruk] |
 | Overføring til tredjeland | Nei |
-| Lagringstid | Regnskapsmateriale i fem år etter regnskapsårets slutt (bokføringsloven) [må bekreftes]. Øvrige kundeopplysninger så lenge kundeforholdet varer og deretter [frist] |
-| Sikkerhetstiltak | Økonomi-fanen krever superadmin i BankID- eller passkey-økt. Sendte fakturaer fryses og kan ikke endres |
-| System | `organizations`, `organization_modules`, `usage_events`, fakturatabellene (`0017`, `0019`, `0021`), `invoice_emails`, `support_threads` |
+| Lagringstid | Regnskapsmateriale i fem år etter regnskapsårets slutt (bokføringsloven) [må bekreftes]. Aksepten av avtalene som dokumentasjon av avtalen, så lenge kundeforholdet varer og deretter [frist]. Øvrige kundeopplysninger så lenge kundeforholdet varer og deretter [frist] |
+| Sikkerhetstiltak | Økonomi-fanen krever superadmin i BankID- eller passkey-økt. Sendte fakturaer fryses og kan ikke endres. Avtalene godtas bare av callsenterets egne administratorer med rettigheten `agreements.manage` i en BankID- eller passkey-økt, og aksepten kan ikke endres eller slettes |
+| System | `organizations`, `organization_modules`, `usage_events`, fakturatabellene (`0017`, `0019`, `0021`), `invoice_emails`, `support_threads`, `agreement_acceptances` (`0042`) |
 
 ### 1.4 Sikkerhet og drift av plattformen
 
@@ -124,3 +124,4 @@ Protokollen oppdateres når en behandling, en underdatabehandler, en lagringstid
 |---|---|---|
 | 3. oktober 2026 | Første utkast | [navn] |
 | 26. desember 2026 | Oppdatert mot de publiserte tekstene (`/personvern`, `/vilkar`, `/databehandleravtale`), og lagringstidene for kontakthenvendelser og innloggingsdata gjennomføres av morgenkjøringen | [navn] |
+| 26. desember 2026 | Aksept av vilkårene og databehandleravtalen lagres per callsenter (1.3), og callsenteret velger lagringstiden for opptak selv | [navn] |

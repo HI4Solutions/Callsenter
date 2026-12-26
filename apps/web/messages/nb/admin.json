@@ -165,7 +165,10 @@
     "trialHint": "La stå tom for vanlig kunde.",
     "modules": "Moduler",
     "creating": "Oppretter …",
-    "create": "Opprett callsenter"
+    "create": "Opprett callsenter",
+    "agreementsAccepted": "avtalene godtatt {date}",
+    "agreementsOutdated": "eldre avtaler godtatt {date}",
+    "agreementsMissing": "avtalene ikke godtatt"
   },
   "organization": {
     "created": "Opprettet {date}",
@@ -204,7 +207,15 @@
     "copyLink": "Kopier lenke",
     "invitations": "Invitasjoner",
     "invitationMade": "Laget {date}",
-    "revoke": "Trekk tilbake"
+    "revoke": "Trekk tilbake",
+    "agreements": {
+      "title": "Avtaler",
+      "versions": "Gjeldende versjoner: vilkår {terms}, databehandleravtale {dpa}.",
+      "none": "Callsenteret har ikke godtatt vilkårene og databehandleravtalen ennå. Callsenterets admin godtar dem under Administrasjon → Avtaler.",
+      "itemVersions": "Vilkår {terms} · databehandleravtale {dpa}",
+      "itemBy": "{date} med {method}",
+      "current": "gjeldende"
+    }
   },
   "users": {
     "title": "Brukere",

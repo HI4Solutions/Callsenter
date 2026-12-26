@@ -185,7 +185,8 @@
     "users_manage": "Users and teams",
     "roles_manage": "Roles and permissions",
     "audit_read": "Audit and access log",
-    "billing_read": "Invoices"
+    "billing_read": "Invoices",
+    "agreements_manage": "Agreements with Hi4 Solutions and retention"
   },
   "permissionGroups": {
     "calls": "Calls",

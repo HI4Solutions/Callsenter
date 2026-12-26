@@ -77,7 +77,7 @@ Accepterer du et tilbud via et link, identificerer du dig med BankID eller Vipps
 
 ### 2.4 Kundeforholdet og fakturering {#fakturering}
 
-Om callcentret som kunde gemmer vi firmanavn, organisationsnummer, kundenummer, kontaktperson, fakturaadresse og faktura-e-mail, aftaler, pakker og moduler, forbrug, fakturaer, betalinger og kreditnotaer. Fakturaer sendes pr. e-mail, og hver afsendelse logges.
+Om callcentret som kunde gemmer vi firmanavn, organisationsnummer, kundenummer, kontaktperson, fakturaadresse og faktura-e-mail, aftaler, pakker og moduler, forbrug, fakturaer, betalinger og kreditnotaer. Fakturaer sendes pr. e-mail, og hver afsendelse logges. Når en administrator accepterer vilkårene og databehandleraftalen på callcentrets vegne, gemmer vi navnet, tidspunktet, versionerne, sproget og om vedkommende var logget ind med BankID eller passkey, som dokumentation for aftalen.
 
 - Retsgrundlag: aftalen med callcentret (artikel 6, stk. 1, litra b) og den norske bogføringslov (bokføringsloven), jf. litra c.
 - Opbevaringstid: regnskabsmateriale opbevares i fem år efter regnskabsårets udløb, som den norske bogføringslov kræver. Øvrige oplysninger om kundeforholdet opbevares, så længe det varer, og derefter så længe det er nødvendigt for at afslutte det og håndtere eventuelle krav.

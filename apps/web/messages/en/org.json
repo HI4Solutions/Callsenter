@@ -13,8 +13,11 @@
       "teams": "Teams",
       "roles": "Roles",
       "messages": "Messages",
-      "invoices": "Invoices"
-    }
+      "invoices": "Invoices",
+      "agreements": "Agreements"
+    },
+    "agreementsNotice": "The call centre has not accepted the current VeriQall terms and data processing agreement.",
+    "agreementsLink": "Read and accept"
   },
   "overview": {
     "title": "Overview",
@@ -195,5 +198,74 @@
   "messages": {
     "title": "Messages",
     "intro": "Conversations with VeriQall. Everyone with access to the administration can see them."
+  },
+  "agreements": {
+    "title": "Agreements and privacy",
+    "intro": "VeriQall is provided by Hi4 Solutions AS. The terms and the data processing agreement make up the agreement between the call centre and Hi4. The data processing agreement sets out how Hi4 processes personal data on the call centre's behalf.",
+    "documentsTitle": "The agreements",
+    "terms": "VeriQall terms of service",
+    "dpa": "Data processing agreement",
+    "version": "Version {date}",
+    "accepted": "Accepted by {name} on {date}, signed in with {method}.",
+    "outdated": "The call centre accepted an earlier version on {date}. Read the new ones and accept them.",
+    "missing": "The call centre has not accepted the agreements yet.",
+    "methods": {
+      "bankid": "BankID",
+      "passkey": "a passkey"
+    },
+    "acceptTitle": "Accept the agreements",
+    "readConfirm": "I have read the <terms>terms</terms> and the <dpa>data processing agreement</dpa>, and accept them on behalf of {organization}.",
+    "authorisedConfirm": "I am authorised to enter into agreements on behalf of {organization}.",
+    "acceptButton": "Accept the agreements",
+    "accepting": "Saving …",
+    "record": "The acceptance is stored with your name, the time, the versions and that you were signed in with {method}.",
+    "adminsOnly": "The agreements are accepted by the call centre's own administrators, signed in with BankID or a passkey.",
+    "historyTitle": "History",
+    "historyVersions": "Terms {terms} · data processing agreement {dpa}",
+    "historyBy": "Accepted by {name} on {date} with {method}",
+    "retentionTitle": "Recording retention",
+    "retentionIntro": "Recordings, transcriptions, AI controls and notes are deleted automatically when the retention period ends. Choose the shortest period that covers cancellation periods, complaints and what you need to be able to document.",
+    "retentionLabel": "Retention period",
+    "retentionMonths": "{count} months",
+    "retentionNote": "The change applies to calls recorded afterwards. Calls already recorded are deleted after the retention period that applied when they were recorded.",
+    "retentionSave": "Save retention period",
+    "retentionSaving": "Saving …",
+    "retentionSaved": "Saved. Calls recorded from now on are deleted after {count} months.",
+    "guideTitle": "What the call centre must do itself",
+    "guideIntro": "The call centre is the controller of the recordings and of the information about its customers and employees, and Hi4 is its processor. This is what you must have in place yourselves:",
+    "guide": {
+      "customers": {
+        "title": "Tell customers about the recording",
+        "body": "Say early in the call who you are, why you are calling, and that the call is recorded and analysed. Have a privacy notice that tells customers what you do with the recordings, how long they are kept and what rights they have, and say where to find it."
+      },
+      "employees": {
+        "title": "Consult and inform the employees",
+        "body": "Recording calls and assessing them with AI are control measures under chapter 9 of the Norwegian Working Environment Act. Discuss the introduction with the employee representatives, and give the employees written information about the purpose, how the recordings are used and how long they are kept, before you start using VeriQall."
+      },
+      "assessment": {
+        "title": "Assess the impact on privacy",
+        "body": "Enter the processing in your record of processing activities (GDPR Article 30), and carry out a data protection impact assessment (Article 35). Hi4 has assessed the platform's part and gives you its assessment as a basis (data processing agreement, point 9). Ask for it under <messages>Messages</messages>."
+      },
+      "access": {
+        "title": "Give access as needed",
+        "body": "Give each user a role with only the permissions their work requires: sellers see their own calls, leaders their team's and compliance the whole call centre's. Review the <users>users</users> regularly, and disable those who leave."
+      },
+      "requests": {
+        "title": "Answer requests from customers and employees",
+        "body": "Data subjects can ask for access, rectification and erasure, and are entitled to an answer within one month. Find the call with its reference or the search under Calls. If a call must be deleted before the retention period ends, ask Hi4, and it is done within ten working days (data processing agreement, point 8)."
+      },
+      "ai": {
+        "title": "Use the AI assessments as support",
+        "body": "The AI's flags and assessments can be wrong. Have a person look at the call before you act in a way that affects an employee or a customer, and do not use them alone for decisions about employees (GDPR Article 22)."
+      },
+      "breach": {
+        "title": "Report personal data breaches",
+        "body": "Hi4 notifies you no later than 48 hours after becoming aware of a breach. You assess whether it must be reported to the Norwegian Data Protection Authority within 72 hours, and whether the data subjects must be told (GDPR Articles 33 and 34). Hi4 helps with the notifications."
+      },
+      "telesales": {
+        "title": "Written acceptance in telephone sales",
+        "body": "In telephone sales to consumers, the agreement is only binding once the customer has accepted the offer in writing (section 10 of the Norwegian Cancellation Act). With Sales verification in VeriQall the customer accepts with BankID or Vipps, but whether that meets the requirement in your sales is for you to assess."
+      }
+    }
   }
 }
